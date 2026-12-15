@@ -7,7 +7,7 @@ export function MemoryPanel({ data, error, onRetry }: { data: LearnerResponse | 
   for (const f of data?.memory ?? []) groups.set(f.label, [...(groups.get(f.label) ?? []), f]);
   return (
     <section className="panel" aria-labelledby="memory-title">
-      <h2 id="memory-title">What OnboardAgent remembers{data && ` about ${firstName(data.learner.name)}`}</h2>
+      <h2 id="memory-title">What Hola remembers{data && ` about ${firstName(data.learner.name)}`}</h2>
       {error && <p className="error" role="alert">{error} <button className="link" onClick={onRetry}>Try again</button></p>}
       {!data && !error && <p className="muted">Loading memories…</p>}
       {data && !groups.size && <p className="muted">Nothing yet. Memories appear as you ask questions.</p>}

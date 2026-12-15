@@ -64,7 +64,7 @@ export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemo
   const submit = (e: FormEvent) => { e.preventDefault(); void send(text); };
 
   return (
-    <section className="panel chat" aria-label="Chat with OnboardAgent">
+    <section className="panel chat" aria-label="Chat with Hola">
       <div className="log" ref={log} aria-live="polite">
         <div className="bubble">
           {welcomeError ? <p className="error">{welcomeError}</p> : welcomeBack ? (

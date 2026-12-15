@@ -11,7 +11,8 @@ export function Sources({ items, label = "Sources" }: { items: Source[]; label?:
     <ul className="chips" aria-label={label}>
       {items.map((s, i) => {
         const Icon = icons[s.type] ?? FileText;
-        const inner = <><Icon size={14} aria-hidden /><span>{s.label}</span></>;
+        const system = s.type === "org" ? "Company directory" : s.type === "checkpoint" ? "Entire" : s.type === "doc" && !s.url?.includes("github.com") ? "Project docs" : "GitHub";
+        const inner = <><Icon size={14} aria-hidden /><span>{system} · {s.label}</span></>;
         return (
           <li key={`${s.ref}-${i}`}>
             {s.url && /^https?:\/\//.test(s.url)

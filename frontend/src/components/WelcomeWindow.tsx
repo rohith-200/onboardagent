@@ -14,7 +14,7 @@ function sections(w: Welcome): { title: string; body: ReactNode }[] {
   return [
     { title: "Welcome", body: <>
       <h2>Welcome, {firstName(learner.name)}</h2>
-      <p>OnboardAgent helps you learn the code, find the right people and pick up where you left off. This short tour covers your project and your team.</p>
+      <p>Hola helps you learn the code, find the right people and pick up where you left off. This short tour covers your project and your team.</p>
       <p><strong>Your start date:</strong> {longDate(learner.start_date)}</p>
     </> },
     { title: "About the project", body: <><h2>{p.name}</h2><p>{p.about}</p><Sources items={w.sources} /></> },

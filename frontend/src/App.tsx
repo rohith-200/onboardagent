@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { Brain, GitBranch, MessageSquare, Orbit as OrbitIcon } from "lucide-react";
+import { Brain,  Orbit as OrbitIcon } from "lucide-react";
 import { api, NEW_HIRE, USE_MOCKS } from "./api";
 import { Chat } from "./components/Chat";
 import { Face } from "./components/Face";
 import { MemoryPanel } from "./components/MemoryPanel";
 import { Orbit } from "./components/Orbit";
 import { OrbitDetail } from "./components/OrbitDetail";
-import { PlanPanel } from "./components/PlanPanel";
+import { Journey } from "./components/Journey";
 import { ReplayCard, type ReplayState } from "./components/ReplayCard";
 import { WelcomeWindow } from "./components/WelcomeWindow";
 import type { LearnerResponse, PlanItem, PlanStatus, Welcome, WelcomeBack } from "./contract";
@@ -25,7 +25,7 @@ export default function App() {
   const [recap, setRecap] = useState<Loaded<WelcomeBack>>(empty);
   const [plan, setPlan] = useState<Loaded<PlanItem[]>>(empty);
   const [replay, setReplay] = useState<ReplayState>({ loading: false, data: null, error: null });
-  const [showWelcome, setShowWelcome] = useState(() => !welcomeSeen());
+  const [showWelcome, setShowWelcome] = useState(() => !welcomeSeen() && location.hash !== "#journey");
   const [view, setView] = useState<"chat" | "orbit">("chat");
   const [selected, setSelected] = useState<Selection | null>(null);
 
@@ -79,26 +79,16 @@ export default function App() {
   const retry = () => void (learner.data ? loadPlan() : loadAll());
   return (
     <>
-      <header className="top">
-        <span className="logo"><GitBranch size={20} aria-hidden />OnboardAgent</span>
-        <span className="muted small">Onboarding to rohith-200/GTM-Office</span>
-        <span className="spacer" />
-        <span className="pill"><Brain size={14} aria-hidden />{USE_MOCKS ? "Sample memory" : "Cognee memory restored"} · {learner.data?.memory.length ?? 0} facts</span>
+      <header className="top journey-header">
+        <span className="hola-logo"><img src="/brand/journey-plane.svg" alt=""/>hola<span>Welcome aboard</span></span>
+        <nav aria-label="Workspace"><button className="btn" aria-pressed={view === "chat"} onClick={() => { setView("chat"); setSelected(null); }}>My journey</button><button className="btn" aria-pressed={view === "orbit"} onClick={() => setView("orbit")}><OrbitIcon size={16}/>My orbit</button></nav>
+        <span className="spacer"/>
+        <span className="pill"><Brain size={14}/>{USE_MOCKS ? "Sample memory" : "Cognee memory"} · {learner.data?.memory.length ?? 0} facts</span>
         <button className="btn" onClick={() => setShowWelcome(true)}>About the project</button>
-        <span className="me"><span className="avatar"><Face id={learnerId} size={38} /></span>{firstName(name)}{me && ` · Day ${me.day}`}</span>
+        <span className="me"><Face id={learnerId} size={34}/>{firstName(name)}{me && ` · Day ${me.day}`}</span>
       </header>
-      <main className={view === "orbit" ? "wide" : undefined}>
-        <div className="side plan-side" hidden={view === "orbit"}><PlanPanel items={plan.data} error={plan.error} onToggle={(i, s) => void toggle(i, s)} onRetry={retry} /></div>
-        <div className="stage">
-          <div className="views" role="group" aria-label="Choose a view">
-            <button className="btn" aria-pressed={view === "chat"} onClick={() => { setView("chat"); setSelected(null); }}><MessageSquare size={16} aria-hidden />Ask</button>
-            <button className="btn" aria-pressed={view === "orbit"} onClick={() => setView("orbit")}><OrbitIcon size={16} aria-hidden />My orbit</button>
-          </div>
-          {/* Chat stays mounted so the conversation survives a look at the orbit. */}
-          <div className="stage-body" hidden={view !== "chat"}>
-            <Chat learnerId={learnerId} learnerName={name} welcomeBack={recap.data} welcomeError={recap.error} onMemoryChange={() => void loadLearner()} onReplay={(t) => void loadReplay(t)}
-              onLocate={(id) => { setSelected({ kind: "person", id }); setView("orbit"); }} />
-          </div>
+      <main className={view === "orbit" ? "journey-layout journey-orbit" : "journey-layout"}>
+        {view === "chat" && <Journey today={me?.day ?? 1} items={plan.data} recap={recap.data} error={plan.error} onRetry={retry} onToggle={toggle}/>}
           {view === "orbit" && (
             <section className="panel orbit-panel" aria-labelledby="orbit-title">
               <div className="orbit-head">
@@ -109,12 +99,16 @@ export default function App() {
               <p className="muted small">People and teams are fictional demo data.</p>
             </section>
           )}
-        </div>
-        <div className="side">
+        <aside className="journey-aside">
           {selected && <OrbitDetail selected={selected} from={name} onSelect={setSelected} onClose={() => setSelected(null)} />}
+          <div hidden={view !== "chat"}>
+            <span className="j-label">Personal mentor</span><h2>Your co-pilot</h2>
+            <Chat learnerId={learnerId} learnerName={name} welcomeBack={recap.data} welcomeError={recap.error} onMemoryChange={() => void loadLearner()} onReplay={t => void loadReplay(t)}
+              onLocate={id => { setSelected({ kind: "person", id }); setView("orbit"); }}/>
+          </div>
           <MemoryPanel data={learner.data} error={learner.error} onRetry={() => void loadAll()} />
           <ReplayCard state={replay} onLoad={() => void loadReplay()} />
-        </div>
+        </aside>
       </main>
       <WelcomeWindow open={showWelcome} data={welcome.data} error={welcome.error} onClose={closeWelcome} onRetry={() => void (learner.data ? loadWelcome() : loadAll())} />
     </>
