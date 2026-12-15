@@ -137,6 +137,10 @@ fixtures = {
         ],
     },
 }
+fixtures["tools"] = {
+    **org["tool_guide"],
+    "tools": [{**t, "owner": {k: people[t["owner_id"]][k] for k in ("id", "name", "role")}} for t in org["tools"]],
+}
 OUT.mkdir(parents=True, exist_ok=True)
 for name, data in fixtures.items():
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")

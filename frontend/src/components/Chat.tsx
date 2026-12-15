@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Brain } from "lucide-react";
+import { BookOpen, Brain } from "lucide-react";
 import Markdown from "react-markdown";
 import { api } from "../api";
 import type { AskResponse, MemoryFact, Rating, WelcomeBack } from "../contract";
 import { errorText } from "../lib";
 import { findPerson } from "../orbit";
+import { asksAboutTools, toolsIn } from "../tools";
 import { PersonCard } from "./PersonCard";
 import { Sources } from "./Sources";
 
 interface Turn { key: number; question: string; answer?: AskResponse; error?: string; rating?: Rating; learned?: string; ratingError?: string }
-interface Props { learnerId: string; learnerName: string; welcomeBack: WelcomeBack | null; welcomeError: string | null; onMemoryChange: () => void; onReplay: (topic: string) => void; onLocate: (personId: string) => void }
+interface Props { asked: { text: string } | null; learnerId: string; learnerName: string; welcomeBack: WelcomeBack | null; welcomeError: string | null; onMemoryChange: () => void; onReplay: (topic: string) => void; onLocate: (personId: string) => void; onGuide: (tool: string | null) => void }
 
 function Recalled({ facts, when }: { facts: MemoryFact[]; when: string }) {
   if (!facts.length) return null;
@@ -21,9 +22,21 @@ function Recalled({ facts, when }: { facts: MemoryFact[]; when: string }) {
   );
 }
 
-const starters = ["I need access to the Azure account", "Can I auto-send drafts when confidence is high?"];
+// The chat stays brief; the full steps and commands open in the center panel.
+function GuideLinks({ question, onGuide }: { question: string; onGuide: (tool: string | null) => void }) {
+  const named = toolsIn(question).slice(0, 3);
+  if (!named.length && !asksAboutTools(question)) return null;
+  return (
+    <div className="guide-links">
+      {named.map((t) => <button key={t.name} className="btn" onClick={() => onGuide(t.name)}><BookOpen size={16} aria-hidden />Open the {t.name} guide</button>)}
+      {!named.length && <button className="btn" onClick={() => onGuide(null)}><BookOpen size={16} aria-hidden />See all tool guides</button>}
+    </div>
+  );
+}
 
-export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemoryChange, onReplay, onLocate }: Props) {
+const starters = ["Which tools do I need?", "I need access to the Azure account", "Can I auto-send drafts when confidence is high?"];
+
+export function Chat({ asked, learnerId, learnerName, welcomeBack, welcomeError, onMemoryChange, onReplay, onLocate, onGuide }: Props) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const busy = turns.some((t) => !t.answer && !t.error);
@@ -49,6 +62,13 @@ export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemo
       update(key, { error: errorText(e) });
     }
   }
+
+  // A question sent from another view, such as My tools.
+  useEffect(() => {
+    if (!asked) return;
+    log.current?.scrollIntoView({ block: "center" });
+    void send(asked.text);
+  }, [asked]);
 
   async function rate(turn: Turn, rating: Rating) {
     update(turn.key, { rating, ratingError: undefined });
@@ -85,6 +105,7 @@ export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemo
               <div className="bubble">
                 <Recalled facts={t.answer.recalled} when="earlier" />
                 <div className="md"><Markdown>{t.answer.answer}</Markdown></div>
+                <GuideLinks question={t.question} onGuide={onGuide} />
                 <Sources items={t.answer.sources} />
                 <div className="row">
                   <button className="btn" aria-pressed={t.rating === "helpful"} disabled={!!t.rating} onClick={() => void rate(t, "helpful")}>Helpful</button>

@@ -1,10 +1,11 @@
 import { Check, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { findPerson, findTeam, orbit, relationshipLabel, type Brief, type Selection } from "../orbit";
+import { toolsOwnedBy } from "../tools";
 import { Face } from "./Face";
 import { PersonCard } from "./PersonCard";
 
-interface Props { selected: Selection; from: string; onSelect: (s: Selection) => void; onClose: () => void }
+interface Props { selected: Selection; from: string; onSelect: (s: Selection) => void; onClose: () => void; onTool: (name: string) => void }
 
 // An indented list of people, managers above their reports. People in the orbit can be opened from here.
 function Ladder({ rows, current, onSelect }: { rows: (Brief & { depth: number })[]; current?: string; onSelect: (s: Selection) => void }) {
@@ -20,7 +21,7 @@ function Ladder({ rows, current, onSelect }: { rows: (Brief & { depth: number })
   );
 }
 
-export function OrbitDetail({ selected, from, onSelect, onClose }: Props) {
+export function OrbitDetail({ selected, from, onSelect, onClose, onTool }: Props) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => { ref.current?.scrollIntoView({ block: "nearest" }); ref.current?.scrollTo(0, 0); }, [selected]);
   const link = selected.kind === "person" ? findPerson(selected.id) : undefined;
@@ -35,6 +36,10 @@ export function OrbitDetail({ selected, from, onSelect, onClose }: Props) {
         <>
           <p className="kicker">{relationshipLabel(link.relationship)}</p>
           <PersonCard person={link.person} reason={link.why} from={from} showExpertise />
+          {toolsOwnedBy(link.person.id).length > 0 && <>
+            <h3>Tools they look after</h3>
+            <div className="row">{toolsOwnedBy(link.person.id).map((t) => <button key={t.name} className="btn" onClick={() => onTool(t.name)}>{t.name}</button>)}</div>
+          </>}
           <h3>Reporting line</h3>
           <Ladder current={link.person.id} onSelect={onSelect}
             rows={[...link.chain.map((p, depth) => ({ ...p, depth })), ...link.reports.map((p) => ({ ...p, depth: link.chain.length }))]} />
