@@ -18,13 +18,11 @@ import { toast } from "sonner";
 import type { Lead, Stage } from "@/contract/types";
 import { ActorBadge, TierBadge } from "@/components/shared/status-badges";
 import { api } from "@/lib/api";
-import { mergeLeadUpdates, stageLabels } from "@/lib/lead-state";
+import { STAGES as stages, canMoveStage, isStage, mergeLeadUpdates, stageLabels, stageTransitionError } from "@/lib/lead-state";
 import { useCachedApi } from "@/lib/use-cached-api";
 import { useWorkspace } from "./workspace-provider";
 
-const stages: Stage[] = ["matched", "contacted", "replied", "meeting_booked", "closed_won", "closed_lost"];
 const selectLeads = (response: { leads: Lead[] }) => response.leads;
-const isStage = (value: string): value is Stage => stages.some(stage => stage === value);
 
 function PipelineCard({
   lead,
@@ -75,7 +73,7 @@ function PipelineCard({
       disabled={busy}
       onChange={event => { if (isStage(event.target.value)) onMove(lead.id, event.target.value); }}
     >
-      {stages.map(stage => <option key={stage} value={stage}>{stageLabels[stage]}</option>)}
+      {stages.map(stage => <option key={stage} value={stage} disabled={!canMoveStage(lead.stage, stage)}>{stageLabels[stage]}</option>)}
     </select>
   </article>;
 }
@@ -128,6 +126,13 @@ export function PipelineWorkspace() {
   async function moveLead(leadId: string, stage: Stage) {
     const currentLead = leads?.find(lead => lead.id === leadId);
     if (!currentLead || currentLead.stage === stage || movingIds.current.has(leadId)) return;
+    // Same rules the API enforces; catching them here avoids an optimistic move that would bounce back.
+    const invalid = stageTransitionError(currentLead.stage, stage);
+    if (invalid) {
+      setActionError(null);
+      toast.error(invalid);
+      return;
+    }
     const requestVersion = dataVersion;
     const controller = new AbortController();
     movingIds.current.set(leadId, controller);
@@ -186,7 +191,7 @@ export function PipelineWorkspace() {
   return <>
     <div className="page-heading"><div className="eyebrow">Wall board / Your conversations</div><h1>A place for every conversation.</h1><p>Move each lead as the relationship develops. Every stage change is recorded as a rep action.</p></div>
     <div className="pipeline-toolbar">
-      <span className="selection-copy" role="status" aria-live="polite">{sortedLeads.length} {sortedLeads.length === 1 ? "lead" : "leads"} across six stages</span>
+      <span className="selection-copy" role="status" aria-live="polite">{sortedLeads.length} {sortedLeads.length === 1 ? "lead" : "leads"} across {stages.length} stages</span>
       <span className="pipeline-instructions">Drag a card or use its Move lead menu.</span>
     </div>
     {leadRequest.error && leads !== undefined && <div className="outbox-context-error" role="alert"><span>Couldn’t refresh leads. Showing the saved board.</span><button className="text-button" type="button" onClick={leadRequest.retry}><RefreshCw size={12} />Retry</button></div>}

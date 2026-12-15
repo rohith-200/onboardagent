@@ -243,7 +243,7 @@ export const fxWarmPaths: WarmPath[] = [
 ];
 
 export const fxAnalytics: Analytics = {
-  stageCounts: { matched: 2, contacted: 1, replied: 0, meeting_booked: 0, closed_won: 0, closed_lost: 0 },
+  stageCounts: { matched: 2, contacted: 1, replied: 0, meeting_booked: 0, snoozed: 0, closed_won: 0, closed_lost: 0 },
   conversion: [
     { from: "matched", to: "contacted", rate: 0.33 },
     { from: "contacted", to: "replied", rate: 0 },

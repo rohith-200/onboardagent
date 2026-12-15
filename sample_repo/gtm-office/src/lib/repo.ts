@@ -190,12 +190,12 @@ const toMessage = (m: Record<string, unknown>): Message => ({
   sentAt: (m.sentAt as string) ?? null,
 });
 
-export async function loadMessages(opts: { status?: string | null; id?: string } = {}): Promise<Message[]> {
+export async function loadMessages(opts: { status?: string | null; id?: string; leadId?: string } = {}): Promise<Message[]> {
   const rows = await run<{ m: Record<string, unknown> }>(
     `MATCH (m:Message)
-     WHERE ($status IS NULL OR m.status = $status) AND ($id IS NULL OR m.id = $id)
+     WHERE ($status IS NULL OR m.status = $status) AND ($id IS NULL OR m.id = $id) AND ($leadId IS NULL OR m.leadId = $leadId)
      RETURN m {.*} AS m ORDER BY m.createdAt DESC, m.channel ASC`,
-    { status: opts.status ?? null, id: opts.id ?? null },
+    { status: opts.status ?? null, id: opts.id ?? null, leadId: opts.leadId ?? null },
   );
   return rows.map(({ m }) => toMessage(m));
 }

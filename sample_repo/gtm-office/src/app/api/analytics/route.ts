@@ -9,7 +9,7 @@ import { store } from "@/lib/stub-store";
 const ORDER: Stage[] = ["matched", "contacted", "replied", "meeting_booked", "closed_won"];
 
 function compute(leads: Lead[], messages: Message[], actions: { ai: number; rep: number }): Analytics {
-  const stageCounts: Record<Stage, number> = { matched: 0, contacted: 0, replied: 0, meeting_booked: 0, closed_won: 0, closed_lost: 0 };
+  const stageCounts: Record<Stage, number> = { matched: 0, contacted: 0, replied: 0, meeting_booked: 0, snoozed: 0, closed_won: 0, closed_lost: 0 };
   for (const l of leads) stageCounts[l.stage]++;
   const reached = (s: Stage) =>
     leads.filter((l) => l.stage !== "closed_lost" && ORDER.indexOf(l.stage) >= ORDER.indexOf(s)).length;

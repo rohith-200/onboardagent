@@ -3,13 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Activity, ArrowRight, Bot, LoaderCircle, Mail, RefreshCw, Send, UserRound, Users } from "lucide-react";
-import type { ActivityEvent, Analytics, Stage } from "@/contract/types";
+import type { ActivityEvent, Analytics } from "@/contract/types";
 import { ActorBadge } from "@/components/shared/status-badges";
-import { stageLabels } from "@/lib/lead-state";
+import { STAGES as stages, stageLabels } from "@/lib/lead-state";
 import { useCachedApi } from "@/lib/use-cached-api";
 import { useWorkspace } from "./workspace-provider";
 
-const stages: Stage[] = ["matched", "contacted", "replied", "meeting_booked", "closed_won", "closed_lost"];
 const selectEvents = (response: { events: ActivityEvent[] }) => response.events;
 
 function formatAction(action: string) {

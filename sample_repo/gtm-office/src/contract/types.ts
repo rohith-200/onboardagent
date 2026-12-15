@@ -8,7 +8,8 @@ export type ApiResponse<T> =
 // ---------- Primitives ----------
 export type Stage =
   | "matched" | "contacted" | "replied"
-  | "meeting_booked" | "closed_won" | "closed_lost";
+  | "meeting_booked" | "closed_won" | "closed_lost"
+  | "snoozed"; // additive: rep parked the lead for later (rules in lib/lead-state.ts)
 export type Tier = "A" | "B" | "C";
 export type Actor = "ai" | "rep";
 export type EmailStatus = "verified" | "risky" | "invalid" | "unknown" | "not_enriched";

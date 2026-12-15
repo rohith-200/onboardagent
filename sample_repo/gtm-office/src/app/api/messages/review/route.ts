@@ -26,6 +26,9 @@ export async function POST(req: Request) {
     if (message.status === "sent" || message.status === "rejected") {
       throw new ApiError("BAD_REQUEST", `Message is already ${message.status}`);
     }
+    if (body.action === "approve" && lead.stage === "snoozed") {
+      throw new ApiError("BAD_REQUEST", "This lead is snoozed. Move it back to an open stage before approving outreach.");
+    }
 
     if (body.action === "edit") {
       if (!body.body) throw new ApiError("BAD_REQUEST", "body is required for edit");
