@@ -81,8 +81,9 @@ function toolAnswer(q: string): Omit<AskResponse, "message_id"> | null {
   if (tool) {
     const owner = findPerson(tool.owner.id)?.person;
     const key = tool.key ? `\n\n**Key:** ${tool.key.where}` : "";
+    const commands = tool.commands.length ? `\n\n\`\`\`\n${tool.commands.join("\n")}\n\`\`\`` : "";
     return {
-      answer: `**Access:** ${tool.how_to_request}.\n\n${tool.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}${key}\n\n**Check:** ${tool.check}.`,
+      answer: `**Access:** ${tool.how_to_request}.\n\n${tool.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}${commands}${key}\n\n**Check:** ${tool.check}.`,
       sources: source(tool.guide, "org.json#tools"), recalled: [],
       people: owner ? [{ person: owner, reason: `Helps with ${tool.name}` }] : [],
     };

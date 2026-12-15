@@ -1,12 +1,26 @@
-import { useEffect } from "react";
-import { KeyRound, MessageSquare } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Copy, KeyRound, MessageSquare } from "lucide-react";
 import { toolGuide, toolId } from "../tools";
 import { Face } from "./Face";
 
 interface Props { openTool: string | null; onOwner: (personId: string) => void; onAsk: (question: string) => void }
 
+function Commands({ lines }: { lines: string[] }) {
+  const [state, setState] = useState<"" | "copied" | "failed">("");
+  async function copy() {
+    try { await navigator.clipboard.writeText(lines.join("\n")); setState("copied"); } catch { setState("failed"); }
+    setTimeout(() => setState(""), 2000);
+  }
+  return (
+    <div className="commands">
+      <pre tabIndex={0}>{lines.join("\n")}</pre>
+      <button className="btn" onClick={() => void copy()}>{state === "copied" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}<span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Select the text to copy it" : "Copy commands"}</span></button>
+    </div>
+  );
+}
+
 export function Tools({ openTool, onOwner, onAsk }: Props) {
-  const { tools, start, key_rules, space } = toolGuide;
+  const { tools, start, key_rules, space, commands_note } = toolGuide;
   const groups = [...new Set(tools.map((t) => t.category))];
   useEffect(() => {
     if (!openTool) return;
@@ -32,6 +46,7 @@ export function Tools({ openTool, onOwner, onAsk }: Props) {
                 <p>{t.how_to_request}.</p>
                 <h4>Set it up</h4>
                 <ol>{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+                {t.commands.length > 0 && <><h4>Terminal commands</h4><Commands lines={t.commands} /></>}
                 {t.key && <><h4>Find the key</h4><p>{t.key.where}</p><p>{t.key.names.map((n) => <code key={n}>{n}</code>)}</p></>}
                 <h4>Check it works</h4>
                 <p>{t.check}.</p>
@@ -45,6 +60,7 @@ export function Tools({ openTool, onOwner, onAsk }: Props) {
           </div>
         </div>
       ))}
+      <p className="muted small">{commands_note}</p>
       <p className="muted small">Guides come from the {space}.</p>
     </section>
   );

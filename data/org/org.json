@@ -1126,7 +1126,8 @@
       ],
       "key": null,
       "check": "Your Okta home page shows Slack and Workday",
-      "guide": "HOLA-01 · Set up Okta"
+      "guide": "HOLA-01 · Set up Okta",
+      "commands": []
     },
     {
       "name": "Slack",
@@ -1141,7 +1142,10 @@
       ],
       "key": null,
       "check": "You can post in #new-hires",
-      "guide": "HOLA-02 · Set up Slack"
+      "guide": "HOLA-02 · Set up Slack",
+      "commands": [
+        "brew install --cask slack"
+      ]
     },
     {
       "name": "VPN",
@@ -1156,7 +1160,8 @@
       ],
       "key": null,
       "check": "The VPN client says Connected",
-      "guide": "HOLA-03 · Set up VPN"
+      "guide": "HOLA-03 · Set up VPN",
+      "commands": []
     },
     {
       "name": "Workday",
@@ -1171,7 +1176,8 @@
       ],
       "key": null,
       "check": "Marcus Lee is shown as your manager",
-      "guide": "HOLA-04 · Set up Workday"
+      "guide": "HOLA-04 · Set up Workday",
+      "commands": []
     },
     {
       "name": "Team vault",
@@ -1186,7 +1192,8 @@
       ],
       "key": null,
       "check": "You can open the GTM Office Development folder",
-      "guide": "HOLA-05 · Set up Team vault"
+      "guide": "HOLA-05 · Set up Team vault",
+      "commands": []
     },
     {
       "name": "Git",
@@ -1201,7 +1208,13 @@
       ],
       "key": null,
       "check": "git --version prints a version",
-      "guide": "HOLA-06 · Set up Git"
+      "guide": "HOLA-06 · Set up Git",
+      "commands": [
+        "brew install git",
+        "git config --global user.name \"Your Name\"",
+        "git config --global user.email \"you@example.com\"",
+        "git --version"
+      ]
     },
     {
       "name": "GitHub org",
@@ -1216,7 +1229,11 @@
       ],
       "key": null,
       "check": "You can open the GTM Office repository",
-      "guide": "HOLA-07 · Set up GitHub org"
+      "guide": "HOLA-07 · Set up GitHub org",
+      "commands": [
+        "brew install gh",
+        "gh auth login"
+      ]
     },
     {
       "name": "Node.js",
@@ -1231,7 +1248,11 @@
       ],
       "key": null,
       "check": "node --version prints v20 or later",
-      "guide": "HOLA-08 · Set up Node.js"
+      "guide": "HOLA-08 · Set up Node.js",
+      "commands": [
+        "brew install node",
+        "node --version"
+      ]
     },
     {
       "name": "VS Code",
@@ -1246,7 +1267,12 @@
       ],
       "key": null,
       "check": "The project folder opens without extension warnings",
-      "guide": "HOLA-09 · Set up VS Code"
+      "guide": "HOLA-09 · Set up VS Code",
+      "commands": [
+        "brew install --cask visual-studio-code",
+        "code --install-extension dbaeumer.vscode-eslint",
+        "code --install-extension bradlc.vscode-tailwindcss"
+      ]
     },
     {
       "name": "GTM Office app",
@@ -1263,7 +1289,14 @@
       ],
       "key": null,
       "check": "localhost:3000 opens with sample data",
-      "guide": "HOLA-10 · Set up GTM Office app"
+      "guide": "HOLA-10 · Set up GTM Office app",
+      "commands": [
+        "git clone https://github.com/rohith-200/GTM-Office.git",
+        "cd GTM-Office",
+        "npm install",
+        "echo \"USE_FIXTURES=true\" >> .env.local",
+        "npm run dev"
+      ]
     },
     {
       "name": "Jira",
@@ -1277,7 +1310,8 @@
       ],
       "key": null,
       "check": "You can see the GTM board",
-      "guide": "HOLA-11 · Set up Jira"
+      "guide": "HOLA-11 · Set up Jira",
+      "commands": []
     },
     {
       "name": "Figma",
@@ -1291,7 +1325,10 @@
       ],
       "key": null,
       "check": "The GTM Office file opens",
-      "guide": "HOLA-12 · Set up Figma"
+      "guide": "HOLA-12 · Set up Figma",
+      "commands": [
+        "brew install --cask figma"
+      ]
     },
     {
       "name": "CI runners",
@@ -1305,7 +1342,12 @@
       ],
       "key": null,
       "check": "Your pull request shows the check results",
-      "guide": "HOLA-13 · Set up CI runners"
+      "guide": "HOLA-13 · Set up CI runners",
+      "commands": [
+        "npm run lint",
+        "npm run typecheck",
+        "npm run build"
+      ]
     },
     {
       "name": "Client feedback board",
@@ -1319,7 +1361,8 @@
       ],
       "key": null,
       "check": "You can read the latest client comments",
-      "guide": "HOLA-14 · Set up Client feedback board"
+      "guide": "HOLA-14 · Set up Client feedback board",
+      "commands": []
     },
     {
       "name": "Desk booking",
@@ -1333,7 +1376,8 @@
       ],
       "key": null,
       "check": "You get a booking email",
-      "guide": "HOLA-15 · Set up Desk booking"
+      "guide": "HOLA-15 · Set up Desk booking",
+      "commands": []
     },
     {
       "name": "Expense portal",
@@ -1347,7 +1391,8 @@
       ],
       "key": null,
       "check": "You can start a new claim",
-      "guide": "HOLA-16 · Set up Expense portal"
+      "guide": "HOLA-16 · Set up Expense portal",
+      "commands": []
     },
     {
       "name": "Neo4j Aura",
@@ -1369,7 +1414,10 @@
         "where": "Team vault > GTM Office > Development > Neo4j"
       },
       "check": "The Neo4j line says OK",
-      "guide": "HOLA-17 · Set up Neo4j Aura"
+      "guide": "HOLA-17 · Set up Neo4j Aura",
+      "commands": [
+        "npm run test-keys"
+      ]
     },
     {
       "name": "Nebius Token Factory",
@@ -1389,7 +1437,10 @@
         "where": "Team vault > GTM Office > Development > Nebius"
       },
       "check": "The Nebius line says OK",
-      "guide": "HOLA-18 · Set up Nebius Token Factory"
+      "guide": "HOLA-18 · Set up Nebius Token Factory",
+      "commands": [
+        "npm run test-keys"
+      ]
     },
     {
       "name": "Tavily",
@@ -1409,7 +1460,10 @@
         "where": "Team vault > GTM Office > Development > Tavily"
       },
       "check": "The Tavily line says OK",
-      "guide": "HOLA-19 · Set up Tavily"
+      "guide": "HOLA-19 · Set up Tavily",
+      "commands": [
+        "npm run test-keys"
+      ]
     },
     {
       "name": "Hunter.io",
@@ -1429,7 +1483,10 @@
         "where": "Team vault > GTM Office > Development > Hunter"
       },
       "check": "The Hunter line says OK",
-      "guide": "HOLA-20 · Set up Hunter.io"
+      "guide": "HOLA-20 · Set up Hunter.io",
+      "commands": [
+        "npm run test-keys"
+      ]
     },
     {
       "name": "Gmail test inbox",
@@ -1452,7 +1509,8 @@
         "where": "Team vault > GTM Office > Development > Gmail"
       },
       "check": "A test email arrives in the test inbox",
-      "guide": "HOLA-21 · Set up Gmail test inbox"
+      "guide": "HOLA-21 · Set up Gmail test inbox",
+      "commands": []
     },
     {
       "name": "Azure",
@@ -1467,7 +1525,11 @@
       ],
       "key": null,
       "check": "You can see the gtm-dev subscription",
-      "guide": "HOLA-22 · Set up Azure"
+      "guide": "HOLA-22 · Set up Azure",
+      "commands": [
+        "brew install --cask azure-cli",
+        "az login"
+      ]
     },
     {
       "name": "Data warehouse",
@@ -1482,7 +1544,8 @@
       ],
       "key": null,
       "check": "You can read the table you asked for",
-      "guide": "HOLA-23 · Set up Data warehouse"
+      "guide": "HOLA-23 · Set up Data warehouse",
+      "commands": []
     }
   ],
   "tool_guide": {
@@ -1493,6 +1556,7 @@
       "Copy a key straight from the vault into .env.local, which Git ignores",
       "Ask the tool's owner for access; never borrow a teammate's key",
       "If a key leaks, tell Nina Petrova in Security straight away"
-    ]
+    ],
+    "commands_note": "Commands are for a Mac with Homebrew (brew.sh). npm commands run inside the GTM-Office folder. Read each one before you run it."
   }
 }

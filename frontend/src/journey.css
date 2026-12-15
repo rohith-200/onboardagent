@@ -125,3 +125,5 @@ main.journey-orbit { grid-template-columns:minmax(0,1fr) clamp(285px,26vw,390px)
 .tool > :not(summary) { margin-inline:16px; } .tool > h4 { margin-top:12px; } .tool > ol { padding-left:20px; list-style:decimal; } .tool > p:last-child { margin-bottom:16px; }
 .tool code { display:inline-block; margin:4px 6px 0 0; } .tool .row { margin-block:14px 10px; } .tool .mini { width:auto; } .tool .btn { gap:7px; align-self:center; }
 @media(max-width:680px){ .journey-header nav { order:9; width:100%; justify-content:space-between; } .journey-header nav .btn { padding:8px 11px; } }
+.commands pre { margin:6px 0 8px; padding:12px; overflow-x:auto; border-radius:10px; background:var(--ink); color:var(--chalk); font:12.5px/1.6 var(--mono); }
+.md pre { padding:10px; border-radius:10px; background:var(--ink); } .md pre code { padding:0; background:none; color:var(--chalk); overflow-wrap:normal; }
