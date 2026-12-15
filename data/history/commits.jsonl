@@ -1,0 +1,27 @@
+{"sha": "711e549", "author": "Rohith Gannoju", "date": "2026-10-30T22:42:28Z", "message": "Update README.md"}
+{"sha": "04d1bfe", "author": "Rohith Gannoju", "date": "2026-10-30T22:05:55Z", "message": "Merge pull request #9 from rohith-200/feat/person-b-reports\n\nfeat(frontend): add workspace reports @tenki-reviewer"}
+{"sha": "2825a1a", "author": "Naman Kumar", "date": "2026-10-30T22:03:43Z", "message": "feat(frontend): add workspace reports\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"}
+{"sha": "3cbbb15", "author": "Rohith Gannoju", "date": "2026-10-30T21:53:50Z", "message": "Merge pull request #8 from rohith-200/feat/person-b-pipeline\n\nfeat(frontend): add lead pipeline board @tenki-reviewer"}
+{"sha": "4c60a52", "author": "Naman Kumar", "date": "2026-10-30T21:51:05Z", "message": "feat(frontend): add lead pipeline board\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"}
+{"sha": "d7bd506", "author": "Rohith Gannoju", "date": "2026-10-30T21:30:56Z", "message": "Merge pull request #7 from rohith-200/feat/person-b-outbox\n\nfeat(frontend): add outreach drafts and Outbox @tenki-reviewer"}
+{"sha": "e2c4a1c", "author": "Naman Kumar", "date": "2026-10-30T21:26:29Z", "message": "feat(frontend): add outreach drafts and outbox\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"}
+{"sha": "650ab63", "author": "Rohith Gannoju", "date": "2026-10-30T21:04:20Z", "message": "Merge pull request #6 from rohith-200/feat/backend\n\nsend via Gmail API: full pipeline working"}
+{"sha": "dd7d0eb", "author": "Rohith_Gannoju", "date": "2026-10-30T21:03:48Z", "message": "send via Gmail API: full pipeline working"}
+{"sha": "bdd87ea", "author": "Rohith Gannoju", "date": "2026-10-30T20:58:36Z", "message": "Merge pull request #5 from rohith-200/feat/person-b-discovery\n\nfeat: complete ICP discovery and lead research @tenki-reviewer"}
+{"sha": "c33f4d7", "author": "Naman Kumar", "date": "2026-10-30T20:51:00Z", "message": "feat(frontend): finish discovery and lead research milestone"}
+{"sha": "b678450", "author": "Naman Kumar", "date": "2026-10-30T20:50:03Z", "message": "fix: alias fixture helpers in merged backend routes"}
+{"sha": "b1f898e", "author": "Naman Kumar", "date": "2026-10-30T20:37:58Z", "message": "Merge remote-tracking branch 'origin/main' into feat/person-b-discovery"}
+{"sha": "5effd76", "author": "Naman Kumar", "date": "2026-10-30T20:37:55Z", "message": "wip(frontend): checkpoint discovery and lead workspace"}
+{"sha": "9aac432", "author": "Rohith Gannoju", "date": "2026-10-30T20:32:48Z", "message": "Merge pull request #4 from rohith-200/feat/backend\n\nwarm paths, network graph, demo snapshot, README"}
+{"sha": "eb6e693", "author": "Rohith_Gannoju", "date": "2026-10-30T20:32:05Z", "message": "warm paths, network graph, demo snapshot, README"}
+{"sha": "cd79532", "author": "Rohith Gannoju", "date": "2026-10-30T20:23:16Z", "message": "Merge pull request #3 from rohith-200/feat/person-b-frontend\n\nfeat: add Person B office foundation @tenki-reviewer"}
+{"sha": "ee66110", "author": "Naman Kumar", "date": "2026-10-30T20:20:34Z", "message": "fix: avoid hook lint false positives in fixture helpers"}
+{"sha": "b445743", "author": "Naman Kumar", "date": "2026-10-30T20:17:09Z", "message": "Merge remote-tracking branch 'origin/main' into feat/person-b-frontend"}
+{"sha": "d27b421", "author": "Rohith Gannoju", "date": "2026-10-30T20:14:57Z", "message": "Merge pull request #2 from rohith-200/feat/backend\n\nreal ICP: nebius + tavily + neo4j, @tenki-reviewer"}
+{"sha": "c2c5ad1", "author": "Naman Kumar", "date": "2026-10-30T20:13:27Z", "message": "feat(frontend): build office foundation and intake flow"}
+{"sha": "f6f7451", "author": "Rohith_Gannoju", "date": "2026-10-30T19:27:39Z", "message": "real ICP: nebius + tavily + neo4j"}
+{"sha": "cf9ab9d", "author": "Rohith Gannoju", "date": "2026-10-30T19:12:58Z", "message": "Merge pull request #1 from rohith-200/feat/backend\n\nstub routes + fixtures (contract live), @tenki-reviewer"}
+{"sha": "6daa607", "author": "Rohith_Gannoju", "date": "2026-10-30T19:01:58Z", "message": "stub routes + fixtures (contract live)"}
+{"sha": "574d959", "author": "Rohith_Gannoju", "date": "2026-10-30T18:49:13Z", "message": "ci: tenki runner"}
+{"sha": "4a34600", "author": "Rohith_Gannoju", "date": "2026-10-30T18:32:06Z", "message": "setup + freeze contract"}
+{"sha": "3d80909", "author": "Rohith_Gannoju", "date": "2026-10-30T18:19:00Z", "message": "Initial commit from Create Next App"}

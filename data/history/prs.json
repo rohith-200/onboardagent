@@ -1,0 +1,92 @@
+[
+  {
+    "number": 9,
+    "title": "feat(frontend): add workspace reports @tenki-reviewer",
+    "body": "Adds the Reports dashboard with live pipeline funnel, conversion, fit-tier, message, AI/rep action, and recent activity data from the existing API routes.\n\nIncludes responsive layouts and loading, empty, error, retry, and refresh states.\n\nVerified with lint, typecheck, frontend tests, production build, and sample-data browser checks.\n\n@tenki-reviewer",
+    "author": {
+      "login": "namank70"
+    },
+    "mergedAt": "2026-10-30T22:05:55Z",
+    "headRefName": "feat/person-b-reports"
+  },
+  {
+    "number": 8,
+    "title": "feat(frontend): add lead pipeline board @tenki-reviewer",
+    "body": "Adds the six-stage lead pipeline with drag-and-drop and an accessible stage selector. Stage updates use the existing API, update the shared lead cache, and roll back on failure.\n\nVerified with lint, typecheck, frontend tests, production build, and sample-mode checks.\n\n@tenki-reviewer",
+    "author": {
+      "login": "namank70"
+    },
+    "mergedAt": "2026-10-30T21:53:51Z",
+    "headRefName": "feat/person-b-pipeline"
+  },
+  {
+    "number": 7,
+    "title": "feat(frontend): add outreach drafts and Outbox @tenki-reviewer",
+    "body": "Adds selected-lead outreach drafting and the /review Outbox with editing, rejection, and explicit human approval. Approving an email can send it; LinkedIn approval prepares it for manual copying. Preserves the shared contract and clears message cache on workspace reset or new product context.\n\nValidation: lint, typecheck, and 12 frontend tests passed. Fixture-mode browser checks covered the main Outbox flows without sending email.\n\n@tenki-reviewer Please review this frontend milestone.",
+    "author": {
+      "login": "namank70"
+    },
+    "mergedAt": "2026-10-30T21:30:57Z",
+    "headRefName": "feat/person-b-outbox"
+  },
+  {
+    "number": 6,
+    "title": "send via Gmail API: full pipeline working",
+    "body": "",
+    "author": {
+      "login": "rohith-200"
+    },
+    "mergedAt": "2026-10-30T21:04:21Z",
+    "headRefName": "feat/backend"
+  },
+  {
+    "number": 5,
+    "title": "feat: complete ICP discovery and lead research @tenki-reviewer",
+    "body": "The ICP brief now leads into a working company-research flow instead of a placeholder. Users can save expansion-segment decisions, discover leads and competitors, inspect supporting research, and enrich selected contacts through the existing /api routes.\n\n## Changes\n- Accept, dismiss, and reset ICP segments, with saved-state recovery on failure and duplicate-submit protection.\n- Show discovery progress and Agent Thinking, then open the leads page using the returned results without an immediate GET replacing them.\n- Display leads by fit score, including tiers, buyers, signals, email status/confidence, sources, and AI/rep attribution.\n- Add an accessible sliding research sheet with company facts, fit explanations, evidence, and warm introduction paths; add competitor research cards.\n- Merge partial enrichment responses without dropping other leads, preserve selection on errors, and reset cached data when loading a demo workspace.\n- Keep the table scroll contained on narrow screens. Alias existing server fixture-helper imports to avoid hook lint false positives; their behavior is unchanged.\n\n## Validation\n- Production build and typecheck passed.\n- All 10 frontend tests passed.\n- Lint has zero errors and one existing warning in src/lib/discover.ts.\n- Browser checks passed for segment decisions, discovery, enrichment, errors/retries, drawer focus, competitors, empty results, demo reset, and responsive widths down to 320px.\n\nBrowser checks used the backend's sample-data mode. Live vendor integrations and macOS were not exercised. The frozen API contract and package dependencies are unchanged.\n\n@tenki-reviewer please review this Person B frontend milestone.",
+    "author": {
+      "login": "namank70"
+    },
+    "mergedAt": "2026-10-30T20:58:37Z",
+    "headRefName": "feat/person-b-discovery"
+  },
+  {
+    "number": 4,
+    "title": "warm paths, network graph, demo snapshot, README",
+    "body": "",
+    "author": {
+      "login": "rohith-200"
+    },
+    "mergedAt": "2026-10-30T20:32:48Z",
+    "headRefName": "feat/backend"
+  },
+  {
+    "number": 3,
+    "title": "feat: add Person B office foundation @tenki-reviewer",
+    "body": "@tenki-reviewer Please review the first Person B frontend milestone.\n\n## What changed\n\nThe starter screen is now a shared GTM Office workspace. Its six labeled office objects and persistent navigation open the corresponding Next.js routes, and the camera moves to the selected station. Office map, Focus mode, reduced-motion support, and a WebGL fallback keep navigation and forms usable across viewing conditions.\n\nThis milestone adds:\n\n- A lazy-loaded procedural Three.js office with bounded rendering resolution, rendering during navigation/resizing, and cleanup on unmount.\n- Shared navigation, paper-styled page layouts, error/success notifications, and a Load demo data action using the existing API.\n- A browser API helper for the frozen response envelope, backend error messages, malformed responses, and cancellation.\n- Reusable tier, confidence, email-status, source-link, and AI/rep badges.\n- A collapsible Agent Thinking panel that polls the real `/api/agent-log` endpoint every 1.5 seconds, deduplicates entries, handles reconnection, and resets its cursor when demo data loads.\n- Product intake connected to `POST /api/icp`, with loading/disabled states, recoverable errors, and form state preserved across navigation.\n- A basic ICP display using the returned POST result directly, or `GET /api/icp` on direct entry.\n- Frontend handoff notes and six API-helper tests.\n\n## Scope\n\nThis is the office foundation and first intake-to-profile flow. ICP segment decisions and discovery, the leads table and enrichment, outreach review actions, Kanban, and analytics remain for subsequent milestones. Their four routes currently have explicit foundation screens rather than fabricated results.\n\nAll campaign data comes through the existing `/api` routes. This branch now includes the real ICP backend merged into main through PR #2. CI configuration and the frozen `src/contract/types.ts` remain unchanged.\n\nThe backend sync exposed eight React-hook lint false positives because a plain environment helper is named `useFixtures`. Five server files now import that same helper as `fixturesEnabled`; its export, API behavior, and database logic are unchanged. This naming-only integration fix is a separate commit.\n\n## Validation\n\n- `npm run lint` \u2014 passed.\n- `npm run typecheck` \u2014 passed.\n- `npm run test:frontend` \u2014 all six tests passed.\n- Production `next build` with `USE_FIXTURES=true` \u2014 passed using Node 24.22.1 on Windows after syncing main.\n- Browser checks before the backend sync \u2014 rendered office, object and route navigation, intake POST and profile display, retained form values, recoverable API error, activity feed, demo loading, Focus mode, reduced motion, and widths down to 320px passed without browser errors.\n- Live Nebius/Tavily/Neo4j calls were not exercised as part of this sync. They require Person A's backend environment settings; sample-data mode avoids external calls during the build check.\n\n## Environment notes\n\n- The workstation's preinstalled Node 24.14.1 hit a Turbopack stylesheet-worker crash; the bundled Node 24.22.1 built and served the same source successfully. Details are in `docs/frontend-milestone.md`.\n- macOS/Safari has not yet been tested. Imports were checked for filename-case mismatches, and the lockfile includes both Apple Silicon and Intel Mac native dependencies.\n- The existing CI workflow still specifies `runs-on: your-tenki-label`; the team's runner setup remains separate from this frontend change.\n",
+    "author": {
+      "login": "namank70"
+    },
+    "mergedAt": "2026-10-30T20:23:17Z",
+    "headRefName": "feat/person-b-frontend"
+  },
+  {
+    "number": 2,
+    "title": "real ICP: nebius + tavily + neo4j, @tenki-reviewer",
+    "body": "@tenki-reviewer",
+    "author": {
+      "login": "rohith-200"
+    },
+    "mergedAt": "2026-10-30T20:14:57Z",
+    "headRefName": "feat/backend"
+  },
+  {
+    "number": 1,
+    "title": "stub routes + fixtures (contract live), @tenki-reviewer",
+    "body": "@tenki-reviewer",
+    "author": {
+      "login": "rohith-200"
+    },
+    "mergedAt": "2026-10-30T19:12:59Z",
+    "headRefName": "feat/backend"
+  }
+]
