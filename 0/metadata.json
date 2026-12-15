@@ -78,5 +78,54 @@
   ],
   "session_metrics": {
     "turn_count": 1
+  },
+  "summary": {
+    "intent": "Add a 'snoozed' stage to the gtm-office lead pipeline so reps can snooze leads. First try a UI-only change, check whether it breaks lead state rules (e.g. skipping rep approval), revert if so, then implement it properly with valid transitions and update the board, explaining decisions and committing.",
+    "outcome": "UI-only attempt was tried and reverted (failed typecheck, API rejects unknown stages, and would allow skipping approval). Snoozed stage was added properly with transition rules in lead-state.ts, server enforcement, board column and 7-column grid, plus tests (19 passing); committed as 72abaae. Browser run was not done.",
+    "learnings": {
+      "repo": [
+        "lead-state.ts originally had no transition rules, only merge helpers and stageLabels; any stage could move to any other. Approval logic lives elsewhere (message review route moves Matched to Contacted).",
+        "src/contract/types.ts is marked 'FROZEN CONTRACT'; adding the 'snoozed' Stage value required modifying it and needs user confirmation.",
+        "api/leads/stage/route.ts rejects unknown stages, so a UI-only stage cannot persist.",
+        "Board CSS hard-codes a 6-column grid; a 7th stage wraps onto a new row unless the grid is widened.",
+        "Fresh checkout had no node_modules; deps must be installed to get real typecheck/test results.",
+        "Pre-existing typecheck error (LayoutProps) and one lint warning exist and are unrelated.",
+        "Untracked data/learners/ directory exists and should stay out of commits.",
+        "Tier analytics treat every lead past Matched as contacted, so leads snoozed from Matched are overcounted."
+      ],
+      "code": [
+        {
+          "path": "sample_repo/gtm-office/src/lib/lead-state.ts",
+          "finding": "Now holds snooze transition rules: only Matched/Contacted/Replied can be snoozed; snoozed can return to Matched/Contacted/Replied or Closed lost; returning to Contacted/Replied requires an approved or sent message."
+        },
+        {
+          "path": "sample_repo/gtm-office/src/app/api/messages/review/route.ts",
+          "finding": "Approving a message for a snoozed lead is now refused until the lead is moved back to an open stage."
+        },
+        {
+          "path": "sample_repo/gtm-office/src/contract/types.ts",
+          "finding": "Stage type extended with 'snoozed' in a frozen contract file."
+        }
+      ],
+      "workflow": [
+        "Trying the minimal UI-only approach first and typechecking it quickly exposed that the change could not work end to end, justifying the revert.",
+        "Check hard-coded layout assumptions (e.g. CSS grid column count) when adding a new enumerated value.",
+        "Stage only the relevant package's files when committing, leaving unrelated untracked data out."
+      ]
+    },
+    "friction": [
+      "Session began with a 'Login reached its time limit · Please run /login' message before work proceeded.",
+      "The user's premise that lead-state.ts held transition rules was wrong; rules had to be located and created.",
+      "No node_modules present, requiring dependency install before verification.",
+      "Hard-coded 6-column grid caused a layout issue not anticipated by the stage list change.",
+      "Browser verification of the new column was not performed."
+    ],
+    "open_items": [
+      "User should confirm that modifying the frozen Stage type in types.ts is acceptable.",
+      "Manual moves from Matched to Contacted still skip approval; applying the approved-message rule to all moves into Contacted is a pending decision.",
+      "Tier analytics overcount 'contacted' for leads snoozed from Matched; fixing requires recording the pre-snooze stage, but the frozen Lead type has no field for it.",
+      "Visually verify the Snoozed column and 7-column layout in a browser.",
+      "Pre-existing LayoutProps typecheck error and one lint warning remain unaddressed."
+    ]
   }
 }
