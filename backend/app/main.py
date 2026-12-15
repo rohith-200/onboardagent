@@ -87,6 +87,19 @@ async def ask_json(system, user):
     return await asyncio.to_thread(_ask_json, system, user)
 
 
+
+SAMPLE = DATA.parent / "sample_repo" / "gtm-office"
+def real_refs(refs):
+    keep = []
+    for r in refs or []:
+        ref = str(r.get("ref", "")).lstrip("/")
+        if r.get("type") == "pr" and ref.lstrip("#").isdigit() and int(ref.lstrip("#")) <= 9:
+            keep.append(r)
+        elif ref and (SAMPLE / ref).exists() or (SAMPLE / "src" / ref).exists():
+            keep.append(r)
+    return keep
+
+
 def org_people():
     if not ORG_FILE.exists():
         return {}
@@ -195,7 +208,7 @@ async def welcome_back(i: str):
     plan = [p["title"] for p in (d.get("plan") or {}).get("items", []) if p["status"] != "done"]
     return await ask_json(
         "You are OnboardAgent, an onboarding mentor. Write a warm 2-sentence welcome-back message for a new developer "
-        "that cites what they did and what confused them, based ONLY on the memory given. Return JSON: "
+        "that cites what they did and, FIRST, anything they were confused by (say how you will explain it differently today), based ONLY on the memory given. Keep each fact's original day. Return JSON: "
         '{"message": str, "recalled": [{"label": str, "value": str, "when": str}], "next_step": str}. '
         "recalled: 2-4 short facts you used.",
         f"Learner: {L['name']}, today is Day {L['day']}.\nMemory from Cognee:\n{_ctx(mem)}\nOpen plan items: {plan}")
@@ -275,6 +288,7 @@ async def get_plan(i: str):
         f"Learner: {L['name']}, {L['role']}. Background: {L['background']}\nContext (Cognee):\n{_ctx(ctx)}")
     for n, item in enumerate(plan.get("items", []), 1):
         item["id"], item["status"] = f"p{n}", "todo"
+        item["refs"] = real_refs(item.get("refs"))
     d = load_l(i)
     d["plan"] = plan
     save_l(d)
