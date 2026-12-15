@@ -1,0 +1,5 @@
+In sample_repo/gtm-office, add a "snoozed" stage to the lead pipeline so a rep can snooze a lead for later. First, try adding it only in the pipeline board UI. Then check whether that breaks the lead state rules in src/lib/lead-state.ts (for example, whether a snoozed lead could skip rep approval). If it does, undo that approach and add the stage properly in lead-state.ts with valid transitions, then update the board. Explain each decision as you go. Commit when done.
+
+---
+
+/login
