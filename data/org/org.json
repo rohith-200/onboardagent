@@ -1,0 +1,1146 @@
+{
+  "_note": "SYNTHETIC DATA. Every person, company and contact detail is fictional. Shaped like an HR org-chart export; not from a real system.",
+  "company": "Brightline Labs (fictional)",
+  "project": {
+    "name": "GTM Office",
+    "about": "GTM Office turns a plain-language product description into real, sourced leads and personalised outreach that a person approves before it is sent.",
+    "expectations": [
+      "Ship your first pipeline change by end of week 1",
+      "Every outbound action stays behind rep approval",
+      "Every company or signal must link to a source"
+    ],
+    "current_state": [
+      "Backend pipeline works end to end, including Gmail send (PR #6)",
+      "Frontend workspaces done: discovery, outbox, pipeline board, reports (PRs #5, #7–#9)"
+    ],
+    "long_term_goals": [
+      "[SAMPLE] CRM sync",
+      "[SAMPLE] Reply detection and follow-ups",
+      "[SAMPLE] Multi-team workspaces"
+    ],
+    "hot_now": [
+      "[SAMPLE] Snoozed leads in the pipeline",
+      "[SAMPLE] Better unverified-email fallback"
+    ]
+  },
+  "new_hire": {
+    "id": "sam",
+    "name": "Sam Taylor",
+    "team": "GTM Office",
+    "manager_id": "p_marcus",
+    "skip_manager_id": "p_dana",
+    "buddy_id": "p_noah"
+  },
+  "people": [
+    {
+      "id": "p_marcus",
+      "name": "Marcus Lee",
+      "role": "Engineering Manager",
+      "team": "GTM Office",
+      "expertise": [
+        "Priorities",
+        "Code review",
+        "Architecture"
+      ],
+      "owns_tools": [],
+      "email": "marcus.lee@example.com",
+      "phone": "+1 415 555 0101",
+      "office": "San Francisco HQ",
+      "desk": "4F-02",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_dana",
+      "name": "Dana Whitfield",
+      "role": "Director of Engineering",
+      "team": "Engineering Leadership",
+      "expertise": [
+        "Engineering strategy",
+        "Career growth",
+        "Team staffing"
+      ],
+      "owns_tools": [],
+      "email": "dana.whitfield@example.com",
+      "phone": "+1 415 555 0102",
+      "office": "San Francisco HQ",
+      "desk": "4F-01",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_noah",
+      "name": "Noah Kim",
+      "role": "Senior Frontend Engineer",
+      "team": "GTM Office",
+      "expertise": [
+        "Next.js App Router",
+        "React",
+        "Pipeline board",
+        "Outbox UI"
+      ],
+      "owns_tools": [],
+      "email": "noah.kim@example.com",
+      "phone": "+1 416 555 0118",
+      "office": "Toronto",
+      "desk": "2F-07",
+      "timezone": "America/Toronto",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_lena",
+      "name": "Lena Fischer",
+      "role": "Senior Backend Engineer",
+      "team": "GTM Office",
+      "expertise": [
+        "Neo4j graph",
+        "Discovery pipeline",
+        "Tavily search"
+      ],
+      "owns_tools": [
+        "Neo4j Aura",
+        "Nebius Token Factory",
+        "Tavily"
+      ],
+      "email": "lena.fischer@example.com",
+      "phone": "+49 30 555 0190",
+      "office": "Berlin",
+      "timezone": "Europe/Berlin",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_priya",
+      "name": "Priya Menon",
+      "role": "Business Analyst",
+      "team": "GTM Office",
+      "expertise": [
+        "ICP logic",
+        "Lead scoring rules",
+        "Feature requirements"
+      ],
+      "owns_tools": [
+        "Jira"
+      ],
+      "email": "priya.menon@example.com",
+      "phone": "+1 416 555 0177",
+      "office": "Toronto",
+      "timezone": "America/Toronto",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_aisha",
+      "name": "Aisha Bello",
+      "role": "Product Manager",
+      "team": "GTM Office",
+      "expertise": [
+        "Roadmap",
+        "Feature scope",
+        "Release planning"
+      ],
+      "owns_tools": [],
+      "email": "aisha.bello@example.com",
+      "phone": "+1 415 555 0123",
+      "office": "San Francisco HQ",
+      "desk": "4F-09",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_mei",
+      "name": "Mei Chen",
+      "role": "Product Designer",
+      "team": "GTM Office",
+      "expertise": [
+        "Interaction design",
+        "Design system",
+        "Accessibility"
+      ],
+      "owns_tools": [
+        "Figma"
+      ],
+      "email": "mei.chen@example.com",
+      "phone": "+1 416 555 0131",
+      "office": "Toronto",
+      "desk": "2F-11",
+      "timezone": "America/Toronto",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_tomas",
+      "name": "Tomás Herrera",
+      "role": "QA Engineer",
+      "team": "GTM Office",
+      "expertise": [
+        "Test plans",
+        "Regression testing",
+        "Bug triage"
+      ],
+      "owns_tools": [],
+      "email": "tomas.herrera@example.com",
+      "phone": "+91 80 5550 0164",
+      "office": "Bengaluru",
+      "timezone": "Asia/Kolkata",
+      "is_on_my_team": true
+    },
+    {
+      "id": "p_anand",
+      "name": "Anand Rao",
+      "role": "Technical Support Engineer",
+      "team": "IT & Access",
+      "expertise": [
+        "Azure access",
+        "Okta",
+        "VPN",
+        "Laptop setup"
+      ],
+      "owns_tools": [
+        "Azure",
+        "Okta",
+        "VPN",
+        "GitHub org",
+        "Slack"
+      ],
+      "email": "anand.rao@example.com",
+      "phone": "+1 415 555 0142",
+      "office": "San Francisco HQ",
+      "desk": "3F-12",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_omar",
+      "name": "Omar Haddad",
+      "role": "Platform Engineer",
+      "team": "Platform",
+      "expertise": [
+        "CI/CD",
+        "Deployments",
+        "Environment variables",
+        "Gmail API setup"
+      ],
+      "owns_tools": [
+        "CI runners",
+        "Gmail test inbox"
+      ],
+      "email": "omar.haddad@example.com",
+      "phone": "+1 415 555 0156",
+      "office": "San Francisco HQ",
+      "desk": "3F-20",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_grace",
+      "name": "Grace Okafor",
+      "role": "People Partner",
+      "team": "People",
+      "expertise": [
+        "Onboarding",
+        "Benefits",
+        "Time off",
+        "Workday"
+      ],
+      "owns_tools": [
+        "Workday"
+      ],
+      "email": "grace.okafor@example.com",
+      "phone": "+1 415 555 0110",
+      "office": "San Francisco HQ",
+      "desk": "2F-03",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_julia",
+      "name": "Julia Santos",
+      "role": "Sales Development Lead",
+      "team": "Sales",
+      "expertise": [
+        "Outreach approval",
+        "Rep workflow",
+        "Lead qualification"
+      ],
+      "owns_tools": [
+        "Hunter.io"
+      ],
+      "email": "julia.santos@example.com",
+      "phone": "+1 416 555 0145",
+      "office": "Toronto",
+      "desk": "1F-05",
+      "timezone": "America/Toronto",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_hannah",
+      "name": "Hannah Brooks",
+      "role": "Customer Success Manager",
+      "team": "Customer Success",
+      "expertise": [
+        "Client feedback",
+        "Client onboarding",
+        "Escalations"
+      ],
+      "owns_tools": [
+        "Client feedback board"
+      ],
+      "email": "hannah.brooks@example.com",
+      "phone": "+1 415 555 0168",
+      "office": "San Francisco HQ",
+      "desk": "1F-14",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_carlos",
+      "name": "Carlos Mendes",
+      "role": "Head of Growth",
+      "team": "Fernhill Robotics (external client)",
+      "expertise": [
+        "Pilot feedback",
+        "Outbound campaigns",
+        "Ideal customer profile"
+      ],
+      "owns_tools": [],
+      "email": "carlos.mendes@example.com",
+      "phone": "+1 212 555 0139",
+      "office": "New York (client site)",
+      "timezone": "America/New_York",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_sophie",
+      "name": "Sophie Tremblay",
+      "role": "Revenue Operations Manager",
+      "team": "Lakeshore Payments (external client)",
+      "expertise": [
+        "Pipeline reporting",
+        "CRM requirements",
+        "Data quality"
+      ],
+      "owns_tools": [],
+      "email": "sophie.tremblay@example.com",
+      "phone": "+1 514 555 0127",
+      "office": "Montreal (client site)",
+      "timezone": "America/Toronto",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_victor",
+      "name": "Victor Osei",
+      "role": "VP of Engineering",
+      "team": "Engineering Leadership",
+      "expertise": [
+        "Technical direction",
+        "Engineering budget",
+        "Hiring"
+      ],
+      "owns_tools": [],
+      "email": "victor.osei@example.com",
+      "phone": "+1 415 555 0103",
+      "office": "San Francisco HQ",
+      "desk": "5F-04",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_ingrid",
+      "name": "Ingrid Larsen",
+      "role": "Director of Product",
+      "team": "Product",
+      "expertise": [
+        "Product strategy",
+        "Quarterly goals",
+        "Customer research"
+      ],
+      "owns_tools": [],
+      "email": "ingrid.larsen@example.com",
+      "phone": "+49 30 555 0172",
+      "office": "Berlin",
+      "desk": "1F-02",
+      "timezone": "Europe/Berlin",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_ben",
+      "name": "Ben Carter",
+      "role": "VP of Sales",
+      "team": "Sales",
+      "expertise": [
+        "Sales strategy",
+        "Revenue targets",
+        "Sales process"
+      ],
+      "owns_tools": [],
+      "email": "ben.carter@example.com",
+      "phone": "+1 415 555 0104",
+      "office": "San Francisco HQ",
+      "desk": "5F-06",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_daniel",
+      "name": "Daniel Frost",
+      "role": "Head of IT",
+      "team": "IT & Access",
+      "expertise": [
+        "Access policy",
+        "Device policy",
+        "Software approvals"
+      ],
+      "owns_tools": [],
+      "email": "daniel.frost@example.com",
+      "phone": "+1 415 555 0105",
+      "office": "San Francisco HQ",
+      "desk": "3F-01",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_nina",
+      "name": "Nina Petrova",
+      "role": "Security Lead",
+      "team": "Security",
+      "expertise": [
+        "Secrets handling",
+        "Security review",
+        "Incident response"
+      ],
+      "owns_tools": [],
+      "email": "nina.petrova@example.com",
+      "phone": "+49 30 555 0185",
+      "office": "Berlin",
+      "desk": "1F-08",
+      "timezone": "Europe/Berlin",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_rachel",
+      "name": "Rachel Stein",
+      "role": "Privacy Counsel",
+      "team": "Legal",
+      "expertise": [
+        "Outreach consent",
+        "Data privacy",
+        "Client contracts"
+      ],
+      "owns_tools": [],
+      "email": "rachel.stein@example.com",
+      "phone": "+1 415 555 0119",
+      "office": "San Francisco HQ",
+      "desk": "5F-11",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_thomas",
+      "name": "Thomas Blake",
+      "role": "Chief Revenue Officer",
+      "team": "Fernhill Robotics (external client)",
+      "expertise": [
+        "Pilot sponsorship",
+        "Contract renewal"
+      ],
+      "owns_tools": [],
+      "email": "thomas.blake@example.com",
+      "phone": "+1 212 555 0148",
+      "office": "New York (client site)",
+      "timezone": "America/New_York",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_elena",
+      "name": "Elena Vasquez",
+      "role": "Chief Executive Officer",
+      "team": "Executive",
+      "expertise": [
+        "Company vision",
+        "Company strategy"
+      ],
+      "owns_tools": [],
+      "email": "elena.vasquez@example.com",
+      "phone": "+1 415 555 0100",
+      "office": "San Francisco HQ",
+      "desk": "5F-01",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_hugo",
+      "name": "Hugo Lindqvist",
+      "role": "Finance Manager",
+      "team": "Finance & Procurement",
+      "expertise": [
+        "Payroll",
+        "Expenses",
+        "Purchase orders",
+        "Vendor setup"
+      ],
+      "owns_tools": [
+        "Expense portal"
+      ],
+      "email": "hugo.lindqvist@example.com",
+      "phone": "+1 415 555 0181",
+      "office": "San Francisco HQ",
+      "desk": "2F-15",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_leila",
+      "name": "Leila Nasser",
+      "role": "Marketing Manager",
+      "team": "Marketing",
+      "expertise": [
+        "Brand guidelines",
+        "Product launches",
+        "Website content"
+      ],
+      "owns_tools": [],
+      "email": "leila.nasser@example.com",
+      "phone": "+1 416 555 0183",
+      "office": "Toronto",
+      "desk": "1F-12",
+      "timezone": "America/Toronto",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_arjun",
+      "name": "Arjun Desai",
+      "role": "Data Platform Lead",
+      "team": "Data Platform",
+      "expertise": [
+        "Data warehouse",
+        "Company metrics",
+        "Data pipelines"
+      ],
+      "owns_tools": [
+        "Data warehouse"
+      ],
+      "email": "arjun.desai@example.com",
+      "phone": "+91 80 5550 0186",
+      "office": "Bengaluru",
+      "desk": "4F-06",
+      "timezone": "Asia/Kolkata",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_chloe",
+      "name": "Chloe Martin",
+      "role": "Engineering Manager",
+      "team": "Billing Product",
+      "expertise": [
+        "Billing API",
+        "Invoicing",
+        "Subscriptions"
+      ],
+      "owns_tools": [],
+      "email": "chloe.martin@example.com",
+      "phone": "+1 415 555 0187",
+      "office": "San Francisco HQ",
+      "desk": "4F-21",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_diego",
+      "name": "Diego Ramos",
+      "role": "Partnerships Manager",
+      "team": "Partnerships",
+      "expertise": [
+        "Partner integrations",
+        "CRM vendors"
+      ],
+      "owns_tools": [],
+      "email": "diego.ramos@example.com",
+      "phone": "+1 415 555 0188",
+      "office": "San Francisco HQ",
+      "desk": "1F-19",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_yuki",
+      "name": "Yuki Tanaka",
+      "role": "Workplace Coordinator",
+      "team": "Workplace",
+      "expertise": [
+        "Desk booking",
+        "Office access",
+        "Visitor passes"
+      ],
+      "owns_tools": [
+        "Desk booking"
+      ],
+      "email": "yuki.tanaka@example.com",
+      "phone": "+1 416 555 0189",
+      "office": "Toronto",
+      "desk": "1F-01",
+      "timezone": "America/Toronto",
+      "is_on_my_team": false
+    },
+    {
+      "id": "p_samira",
+      "name": "Samira Haidari",
+      "role": "Recruiting Lead",
+      "team": "Talent Acquisition",
+      "expertise": [
+        "Referrals",
+        "Interview training",
+        "Internal moves"
+      ],
+      "owns_tools": [],
+      "email": "samira.haidari@example.com",
+      "phone": "+1 415 555 0191",
+      "office": "San Francisco HQ",
+      "desk": "2F-05",
+      "timezone": "America/Los_Angeles",
+      "is_on_my_team": false
+    }
+  ],
+  "teams": [
+    {
+      "name": "GTM Office",
+      "zone": "core",
+      "contact_id": "p_marcus",
+      "reach_via": null,
+      "does": "Builds and runs the GTM Office product",
+      "when_to_contact": "Daily work, code and feature questions"
+    },
+    {
+      "name": "Engineering Leadership",
+      "zone": "overlap",
+      "contact_id": "p_dana",
+      "reach_via": null,
+      "does": "Sets engineering direction and staffing",
+      "when_to_contact": "Career questions or an issue Marcus cannot resolve"
+    },
+    {
+      "name": "Product",
+      "zone": "overlap",
+      "contact_id": "p_ingrid",
+      "reach_via": "p_aisha",
+      "does": "Sets product strategy and quarterly goals",
+      "when_to_contact": "Understanding why a goal matters"
+    },
+    {
+      "name": "IT & Access",
+      "zone": "overlap",
+      "contact_id": "p_anand",
+      "reach_via": null,
+      "does": "Manages accounts, laptops and access",
+      "when_to_contact": "Missing access, laptop or VPN problems"
+    },
+    {
+      "name": "Platform",
+      "zone": "overlap",
+      "contact_id": "p_omar",
+      "reach_via": null,
+      "does": "Runs deployments and build pipelines",
+      "when_to_contact": "A build, deployment or environment variable fails"
+    },
+    {
+      "name": "People",
+      "zone": "overlap",
+      "contact_id": "p_grace",
+      "reach_via": null,
+      "does": "Runs HR and onboarding",
+      "when_to_contact": "Benefits, time off and HR profile questions"
+    },
+    {
+      "name": "Sales",
+      "zone": "overlap",
+      "contact_id": "p_julia",
+      "reach_via": null,
+      "does": "Uses GTM Office to find and contact leads",
+      "when_to_contact": "Checking how reps really use a feature"
+    },
+    {
+      "name": "Customer Success",
+      "zone": "overlap",
+      "contact_id": "p_hannah",
+      "reach_via": null,
+      "does": "Manages client relationships",
+      "when_to_contact": "Any question for or from a client"
+    },
+    {
+      "name": "Security",
+      "zone": "overlap",
+      "contact_id": "p_nina",
+      "reach_via": "p_omar",
+      "does": "Protects systems and customer data",
+      "when_to_contact": "A change touches secrets, sign-in or customer data"
+    },
+    {
+      "name": "Legal",
+      "zone": "overlap",
+      "contact_id": "p_rachel",
+      "reach_via": "p_priya",
+      "does": "Advises on privacy and contracts",
+      "when_to_contact": "A change affects outreach consent or contact data"
+    },
+    {
+      "name": "Executive",
+      "zone": "overlap",
+      "contact_id": "p_elena",
+      "reach_via": "p_dana",
+      "does": "Sets company vision",
+      "when_to_contact": "Company direction, at the welcome session or all-hands"
+    },
+    {
+      "name": "Fernhill Robotics (external client)",
+      "zone": "overlap",
+      "contact_id": "p_carlos",
+      "reach_via": "p_hannah",
+      "does": "Pilots discovery and outreach",
+      "when_to_contact": "Feedback on discovery or drafts"
+    },
+    {
+      "name": "Lakeshore Payments (external client)",
+      "zone": "overlap",
+      "contact_id": "p_sophie",
+      "reach_via": "p_hannah",
+      "does": "Uses the pipeline board and reports",
+      "when_to_contact": "Feedback on pipeline or reporting"
+    },
+    {
+      "name": "Finance & Procurement",
+      "zone": "outside",
+      "contact_id": "p_hugo",
+      "reach_via": "p_marcus",
+      "does": "Handles payroll, expenses and purchasing",
+      "when_to_contact": "Expenses, payroll errors or buying a tool"
+    },
+    {
+      "name": "Marketing",
+      "zone": "outside",
+      "contact_id": "p_leila",
+      "reach_via": "p_aisha",
+      "does": "Owns brand, website and launches",
+      "when_to_contact": "A feature needs launch text or brand review"
+    },
+    {
+      "name": "Data Platform",
+      "zone": "outside",
+      "contact_id": "p_arjun",
+      "reach_via": "p_lena",
+      "does": "Runs the company data warehouse and metrics",
+      "when_to_contact": "Needing company data outside GTM Office"
+    },
+    {
+      "name": "Billing Product",
+      "zone": "outside",
+      "contact_id": "p_chloe",
+      "reach_via": "p_marcus",
+      "does": "Builds billing and invoicing, a separate product",
+      "when_to_contact": "A change depends on the billing API"
+    },
+    {
+      "name": "Partnerships",
+      "zone": "outside",
+      "contact_id": "p_diego",
+      "reach_via": "p_julia",
+      "does": "Manages partners and CRM vendors",
+      "when_to_contact": "Questions about a future CRM integration"
+    },
+    {
+      "name": "Workplace",
+      "zone": "outside",
+      "contact_id": "p_yuki",
+      "reach_via": "p_grace",
+      "does": "Runs offices, desks and visitor access",
+      "when_to_contact": "Booking a desk or getting an office badge"
+    },
+    {
+      "name": "Talent Acquisition",
+      "zone": "outside",
+      "contact_id": "p_samira",
+      "reach_via": "p_grace",
+      "does": "Runs hiring and referrals",
+      "when_to_contact": "Referring someone or joining interviews"
+    }
+  ],
+  "org_chart": [
+    {
+      "person_id": "sam",
+      "reports_to": "p_marcus"
+    },
+    {
+      "person_id": "p_marcus",
+      "reports_to": "p_dana"
+    },
+    {
+      "person_id": "p_dana",
+      "reports_to": "p_victor"
+    },
+    {
+      "person_id": "p_noah",
+      "reports_to": "p_marcus"
+    },
+    {
+      "person_id": "p_lena",
+      "reports_to": "p_marcus"
+    },
+    {
+      "person_id": "p_priya",
+      "reports_to": "p_ingrid"
+    },
+    {
+      "person_id": "p_aisha",
+      "reports_to": "p_ingrid"
+    },
+    {
+      "person_id": "p_mei",
+      "reports_to": "p_ingrid"
+    },
+    {
+      "person_id": "p_tomas",
+      "reports_to": "p_marcus"
+    },
+    {
+      "person_id": "p_anand",
+      "reports_to": "p_daniel"
+    },
+    {
+      "person_id": "p_omar",
+      "reports_to": "p_victor"
+    },
+    {
+      "person_id": "p_grace",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_julia",
+      "reports_to": "p_ben"
+    },
+    {
+      "person_id": "p_hannah",
+      "reports_to": "p_ben"
+    },
+    {
+      "person_id": "p_carlos",
+      "reports_to": "p_thomas"
+    },
+    {
+      "person_id": "p_sophie",
+      "reports_to": null
+    },
+    {
+      "person_id": "p_victor",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_ingrid",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_ben",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_daniel",
+      "reports_to": "p_victor"
+    },
+    {
+      "person_id": "p_nina",
+      "reports_to": "p_victor"
+    },
+    {
+      "person_id": "p_rachel",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_thomas",
+      "reports_to": null
+    },
+    {
+      "person_id": "p_elena",
+      "reports_to": null
+    },
+    {
+      "person_id": "p_hugo",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_leila",
+      "reports_to": "p_elena"
+    },
+    {
+      "person_id": "p_arjun",
+      "reports_to": "p_victor"
+    },
+    {
+      "person_id": "p_chloe",
+      "reports_to": "p_dana"
+    },
+    {
+      "person_id": "p_diego",
+      "reports_to": "p_ben"
+    },
+    {
+      "person_id": "p_yuki",
+      "reports_to": "p_grace"
+    },
+    {
+      "person_id": "p_samira",
+      "reports_to": "p_grace"
+    }
+  ],
+  "connections": {
+    "sam": [
+      {
+        "person_id": "p_marcus",
+        "tier": 1,
+        "relationship": "manager",
+        "introduced_by": null,
+        "why": "Sam's manager: sets priorities, runs weekly 1:1s and approves access requests"
+      },
+      {
+        "person_id": "p_dana",
+        "tier": 1,
+        "relationship": "skip_manager",
+        "introduced_by": null,
+        "why": "Sam's skip-level manager: meets new hires in their first month"
+      },
+      {
+        "person_id": "p_noah",
+        "tier": 1,
+        "relationship": "onboarding_buddy",
+        "introduced_by": null,
+        "why": "Sam's onboarding buddy: first stop for Next.js App Router and frontend questions"
+      },
+      {
+        "person_id": "p_lena",
+        "tier": 1,
+        "relationship": "teammate",
+        "introduced_by": null,
+        "why": "Owns the discovery pipeline and knowledge graph that Sam's pages read from"
+      },
+      {
+        "person_id": "p_priya",
+        "tier": 1,
+        "relationship": "teammate",
+        "introduced_by": null,
+        "why": "Explains why a feature exists and what the business rules are"
+      },
+      {
+        "person_id": "p_aisha",
+        "tier": 1,
+        "relationship": "teammate",
+        "introduced_by": null,
+        "why": "Decides scope and order of the features Sam will build"
+      },
+      {
+        "person_id": "p_mei",
+        "tier": 1,
+        "relationship": "teammate",
+        "introduced_by": null,
+        "why": "Provides designs and reviews UI changes before release"
+      },
+      {
+        "person_id": "p_tomas",
+        "tier": 1,
+        "relationship": "teammate",
+        "introduced_by": null,
+        "why": "Tests Sam's changes and helps write test cases"
+      },
+      {
+        "person_id": "p_anand",
+        "tier": 1,
+        "relationship": "day_to_day",
+        "introduced_by": null,
+        "why": "Grants accounts and fixes laptop or VPN problems"
+      },
+      {
+        "person_id": "p_omar",
+        "tier": 1,
+        "relationship": "day_to_day",
+        "introduced_by": null,
+        "why": "Helps when a build, deployment or environment variable fails"
+      },
+      {
+        "person_id": "p_grace",
+        "tier": 1,
+        "relationship": "day_to_day",
+        "introduced_by": null,
+        "why": "Runs onboarding and answers HR, benefits and time-off questions"
+      },
+      {
+        "person_id": "p_julia",
+        "tier": 1,
+        "relationship": "internal_client",
+        "introduced_by": null,
+        "why": "Her reps use GTM Office daily to approve and send outreach"
+      },
+      {
+        "person_id": "p_hannah",
+        "tier": 1,
+        "relationship": "internal_client",
+        "introduced_by": null,
+        "why": "Brings client requests to the team and arranges all client contact"
+      },
+      {
+        "person_id": "p_carlos",
+        "tier": 1,
+        "relationship": "external_client",
+        "introduced_by": null,
+        "why": "Direct client: pilots discovery and outreach; include Hannah when contacting him"
+      },
+      {
+        "person_id": "p_sophie",
+        "tier": 1,
+        "relationship": "external_client",
+        "introduced_by": null,
+        "why": "Direct client: relies on the pipeline board and reports; include Hannah when contacting her"
+      },
+      {
+        "person_id": "p_victor",
+        "tier": 2,
+        "relationship": "leadership",
+        "introduced_by": "p_dana",
+        "why": "Dana's manager: sets engineering-wide direction"
+      },
+      {
+        "person_id": "p_ingrid",
+        "tier": 2,
+        "relationship": "stakeholder",
+        "introduced_by": "p_aisha",
+        "why": "Leads Product and sets the goals behind Aisha's roadmap"
+      },
+      {
+        "person_id": "p_ben",
+        "tier": 2,
+        "relationship": "stakeholder",
+        "introduced_by": "p_julia",
+        "why": "Executive sponsor of GTM Office; Julia and Hannah report to him"
+      },
+      {
+        "person_id": "p_daniel",
+        "tier": 2,
+        "relationship": "escalation",
+        "introduced_by": "p_anand",
+        "why": "Escalation point when an access request is blocked"
+      },
+      {
+        "person_id": "p_nina",
+        "tier": 2,
+        "relationship": "specialist",
+        "introduced_by": "p_omar",
+        "why": "Reviews changes involving secrets, sign-in or customer data"
+      },
+      {
+        "person_id": "p_rachel",
+        "tier": 2,
+        "relationship": "specialist",
+        "introduced_by": "p_priya",
+        "why": "Advises on outreach rules and storing contact data"
+      },
+      {
+        "person_id": "p_thomas",
+        "tier": 2,
+        "relationship": "external_stakeholder",
+        "introduced_by": "p_carlos",
+        "why": "Carlos's manager and sponsor of the Fernhill pilot"
+      },
+      {
+        "person_id": "p_elena",
+        "tier": 2,
+        "relationship": "leadership",
+        "introduced_by": "p_dana",
+        "why": "Sets company vision and hosts the new-hire welcome session"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "Azure",
+      "owner_id": "p_anand",
+      "how_to_request": "Email Anand with your manager in CC; ask for Contributor on gtm-dev"
+    },
+    {
+      "name": "GitHub org",
+      "owner_id": "p_anand",
+      "how_to_request": "Okta app request"
+    },
+    {
+      "name": "Okta",
+      "owner_id": "p_anand",
+      "how_to_request": "Set up on day 1; contact Anand if sign-in fails"
+    },
+    {
+      "name": "VPN",
+      "owner_id": "p_anand",
+      "how_to_request": "Okta app request, then install the VPN client"
+    },
+    {
+      "name": "Slack",
+      "owner_id": "p_anand",
+      "how_to_request": "Added automatically on day 1; ask Anand about missing channels"
+    },
+    {
+      "name": "Neo4j Aura",
+      "owner_id": "p_lena",
+      "how_to_request": "Ask Lena for a read-only dev user"
+    },
+    {
+      "name": "Nebius Token Factory",
+      "owner_id": "p_lena",
+      "how_to_request": "Ask Lena for a development key"
+    },
+    {
+      "name": "Tavily",
+      "owner_id": "p_lena",
+      "how_to_request": "Ask Lena for a development key"
+    },
+    {
+      "name": "Jira",
+      "owner_id": "p_priya",
+      "how_to_request": "Priya adds you to the GTM board"
+    },
+    {
+      "name": "Figma",
+      "owner_id": "p_mei",
+      "how_to_request": "Ask Mei for viewer access to the GTM Office file"
+    },
+    {
+      "name": "CI runners",
+      "owner_id": "p_omar",
+      "how_to_request": "Access follows GitHub org membership; ask Omar if a job will not start"
+    },
+    {
+      "name": "Gmail test inbox",
+      "owner_id": "p_omar",
+      "how_to_request": "Ask Omar for delegated access to the test inbox"
+    },
+    {
+      "name": "Workday",
+      "owner_id": "p_grace",
+      "how_to_request": "Sign in through Okta; contact Grace if your profile is wrong"
+    },
+    {
+      "name": "Hunter.io",
+      "owner_id": "p_julia",
+      "how_to_request": "Ask Julia for a seat, with your manager in CC"
+    },
+    {
+      "name": "Expense portal",
+      "owner_id": "p_hugo",
+      "how_to_request": "Sign in through Okta; Marcus approves expenses"
+    },
+    {
+      "name": "Data warehouse",
+      "owner_id": "p_arjun",
+      "how_to_request": "Ask Lena first; Arjun grants read-only access with a stated reason"
+    },
+    {
+      "name": "Desk booking",
+      "owner_id": "p_yuki",
+      "how_to_request": "Sign in through Okta; contact Yuki for badge problems"
+    },
+    {
+      "name": "Client feedback board",
+      "owner_id": "p_hannah",
+      "how_to_request": "Ask Hannah for viewer access"
+    }
+  ]
+}
