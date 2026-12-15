@@ -54,6 +54,7 @@ export default function App() {
     }
   }, [loadLearner, loadWelcome, loadPlan, loadRecap]);
   useEffect(() => { void loadAll(); }, [loadAll]);
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
   async function toggle(item: PlanItem, status: PlanStatus) {
     try {
@@ -93,7 +94,8 @@ export default function App() {
             <section className="panel orbit-panel" aria-labelledby="orbit-title">
               <div className="orbit-head">
                 <h2 id="orbit-title">{firstName(name)}'s orbit</h2>
-                <p className="muted small">Closest: your team. Next: people you work with in other teams. Outside: the teams themselves. Select anyone for details.</p>
+                <p className="muted small">Closest: your team. Next: people you work with in other teams. Outside: the teams themselves.</p>
+                <p className="orbit-key small"><span className="k-chain">Your reporting line</span><span className="k-reports">Who your teammates report to</span><span className="k-client">Client</span></p>
               </div>
               <Orbit learnerId={learnerId} learnerName={name} selected={selected} onSelect={setSelected} />
               <p className="muted small">People and teams are fictional demo data.</p>

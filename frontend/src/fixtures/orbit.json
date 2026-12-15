@@ -20,7 +20,52 @@
         "is_on_my_team": true
       },
       "relationship": "manager",
-      "why": "Sam's manager: sets priorities, runs weekly 1:1s and approves access requests"
+      "why": "Sam's manager: sets priorities, runs weekly 1:1s and approves access requests",
+      "word": "Manager",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_dana",
+          "name": "Dana Whitfield",
+          "role": "Director of Engineering"
+        },
+        {
+          "id": "p_marcus",
+          "name": "Marcus Lee",
+          "role": "Engineering Manager"
+        }
+      ],
+      "reports": [
+        {
+          "id": "sam",
+          "name": "Sam Taylor",
+          "role": "Software Developer"
+        },
+        {
+          "id": "p_noah",
+          "name": "Noah Kim",
+          "role": "Senior Frontend Engineer"
+        },
+        {
+          "id": "p_lena",
+          "name": "Lena Fischer",
+          "role": "Senior Backend Engineer"
+        },
+        {
+          "id": "p_tomas",
+          "name": "Tomás Herrera",
+          "role": "QA Engineer"
+        }
+      ]
     },
     {
       "person": {
@@ -42,7 +87,32 @@
         "is_on_my_team": false
       },
       "relationship": "skip_manager",
-      "why": "Sam's skip-level manager: meets new hires in their first month"
+      "why": "Sam's skip-level manager: meets new hires in their first month",
+      "word": "Director",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_dana",
+          "name": "Dana Whitfield",
+          "role": "Director of Engineering"
+        }
+      ],
+      "reports": [
+        {
+          "id": "p_marcus",
+          "name": "Marcus Lee",
+          "role": "Engineering Manager"
+        }
+      ]
     },
     {
       "person": {
@@ -65,7 +135,36 @@
         "is_on_my_team": true
       },
       "relationship": "onboarding_buddy",
-      "why": "Sam's onboarding buddy: first stop for Next.js App Router and frontend questions"
+      "why": "Sam's onboarding buddy: first stop for Next.js App Router and frontend questions",
+      "word": "Frontend",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_dana",
+          "name": "Dana Whitfield",
+          "role": "Director of Engineering"
+        },
+        {
+          "id": "p_marcus",
+          "name": "Marcus Lee",
+          "role": "Engineering Manager"
+        },
+        {
+          "id": "p_noah",
+          "name": "Noah Kim",
+          "role": "Senior Frontend Engineer"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -90,7 +189,36 @@
         "is_on_my_team": true
       },
       "relationship": "teammate",
-      "why": "Owns the discovery pipeline and knowledge graph that Sam's pages read from"
+      "why": "Owns the discovery pipeline and knowledge graph that Sam's pages read from",
+      "word": "Backend",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_dana",
+          "name": "Dana Whitfield",
+          "role": "Director of Engineering"
+        },
+        {
+          "id": "p_marcus",
+          "name": "Marcus Lee",
+          "role": "Engineering Manager"
+        },
+        {
+          "id": "p_lena",
+          "name": "Lena Fischer",
+          "role": "Senior Backend Engineer"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -113,7 +241,26 @@
         "is_on_my_team": true
       },
       "relationship": "teammate",
-      "why": "Explains why a feature exists and what the business rules are"
+      "why": "Explains why a feature exists and what the business rules are",
+      "word": "Analyst",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_ingrid",
+          "name": "Ingrid Larsen",
+          "role": "Director of Product"
+        },
+        {
+          "id": "p_priya",
+          "name": "Priya Menon",
+          "role": "Business Analyst"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -135,7 +282,26 @@
         "is_on_my_team": true
       },
       "relationship": "teammate",
-      "why": "Decides scope and order of the features Sam will build"
+      "why": "Decides scope and order of the features Sam will build",
+      "word": "Product",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_ingrid",
+          "name": "Ingrid Larsen",
+          "role": "Director of Product"
+        },
+        {
+          "id": "p_aisha",
+          "name": "Aisha Bello",
+          "role": "Product Manager"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -159,7 +325,26 @@
         "is_on_my_team": true
       },
       "relationship": "teammate",
-      "why": "Provides designs and reviews UI changes before release"
+      "why": "Provides designs and reviews UI changes before release",
+      "word": "Design",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_ingrid",
+          "name": "Ingrid Larsen",
+          "role": "Director of Product"
+        },
+        {
+          "id": "p_mei",
+          "name": "Mei Chen",
+          "role": "Product Designer"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -180,7 +365,36 @@
         "is_on_my_team": true
       },
       "relationship": "teammate",
-      "why": "Tests Sam's changes and helps write test cases"
+      "why": "Tests Sam's changes and helps write test cases",
+      "word": "Testing",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_dana",
+          "name": "Dana Whitfield",
+          "role": "Director of Engineering"
+        },
+        {
+          "id": "p_marcus",
+          "name": "Marcus Lee",
+          "role": "Engineering Manager"
+        },
+        {
+          "id": "p_tomas",
+          "name": "Tomás Herrera",
+          "role": "QA Engineer"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -209,7 +423,31 @@
         "is_on_my_team": false
       },
       "relationship": "day_to_day",
-      "why": "Grants accounts and fixes laptop or VPN problems"
+      "why": "Grants accounts and fixes laptop or VPN problems",
+      "word": "Access",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_daniel",
+          "name": "Daniel Frost",
+          "role": "Head of IT"
+        },
+        {
+          "id": "p_anand",
+          "name": "Anand Rao",
+          "role": "Technical Support Engineer"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -235,7 +473,26 @@
         "is_on_my_team": false
       },
       "relationship": "day_to_day",
-      "why": "Helps when a build, deployment or environment variable fails"
+      "why": "Helps when a build, deployment or environment variable fails",
+      "word": "Platform",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering"
+        },
+        {
+          "id": "p_omar",
+          "name": "Omar Haddad",
+          "role": "Platform Engineer"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -260,7 +517,21 @@
         "is_on_my_team": false
       },
       "relationship": "day_to_day",
-      "why": "Runs onboarding and answers HR, benefits and time-off questions"
+      "why": "Runs onboarding and answers HR, benefits and time-off questions",
+      "word": "HR",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_grace",
+          "name": "Grace Okafor",
+          "role": "People Partner"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -284,7 +555,26 @@
         "is_on_my_team": false
       },
       "relationship": "internal_client",
-      "why": "Her reps use GTM Office daily to approve and send outreach"
+      "why": "Her reps use GTM Office daily to approve and send outreach",
+      "word": "Sales",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_ben",
+          "name": "Ben Carter",
+          "role": "VP of Sales"
+        },
+        {
+          "id": "p_julia",
+          "name": "Julia Santos",
+          "role": "Sales Development Lead"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -308,7 +598,26 @@
         "is_on_my_team": false
       },
       "relationship": "internal_client",
-      "why": "Brings client requests to the team and arranges all client contact"
+      "why": "Brings client requests to the team and arranges all client contact",
+      "word": "Support",
+      "chain": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer"
+        },
+        {
+          "id": "p_ben",
+          "name": "Ben Carter",
+          "role": "VP of Sales"
+        },
+        {
+          "id": "p_hannah",
+          "name": "Hannah Brooks",
+          "role": "Customer Success Manager"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -329,7 +638,21 @@
         "is_on_my_team": false
       },
       "relationship": "external_client",
-      "why": "Direct client: pilots discovery and outreach; include Hannah when contacting him"
+      "why": "Direct client: pilots discovery and outreach; include Hannah when contacting him",
+      "word": "Growth",
+      "chain": [
+        {
+          "id": "p_thomas",
+          "name": "Thomas Blake",
+          "role": "Chief Revenue Officer"
+        },
+        {
+          "id": "p_carlos",
+          "name": "Carlos Mendes",
+          "role": "Head of Growth"
+        }
+      ],
+      "reports": []
     },
     {
       "person": {
@@ -350,7 +673,16 @@
         "is_on_my_team": false
       },
       "relationship": "external_client",
-      "why": "Direct client: relies on the pipeline board and reports; include Hannah when contacting her"
+      "why": "Direct client: relies on the pipeline board and reports; include Hannah when contacting her",
+      "word": "Revenue",
+      "chain": [
+        {
+          "id": "p_sophie",
+          "name": "Sophie Tremblay",
+          "role": "Revenue Operations Manager"
+        }
+      ],
+      "reports": []
     }
   ],
   "teams": [
@@ -384,6 +716,20 @@
       },
       "reach_via": null,
       "reach_via_id": null,
+      "tree": [
+        {
+          "id": "p_victor",
+          "name": "Victor Osei",
+          "role": "VP of Engineering",
+          "depth": 0
+        },
+        {
+          "id": "p_dana",
+          "name": "Dana Whitfield",
+          "role": "Director of Engineering",
+          "depth": 1
+        }
+      ],
       "member_ids": [
         "p_dana"
       ]
@@ -418,6 +764,14 @@
       },
       "reach_via": "Aisha Bello",
       "reach_via_id": "p_aisha",
+      "tree": [
+        {
+          "id": "p_ingrid",
+          "name": "Ingrid Larsen",
+          "role": "Director of Product",
+          "depth": 0
+        }
+      ],
       "member_ids": []
     },
     {
@@ -457,6 +811,20 @@
       },
       "reach_via": null,
       "reach_via_id": null,
+      "tree": [
+        {
+          "id": "p_daniel",
+          "name": "Daniel Frost",
+          "role": "Head of IT",
+          "depth": 0
+        },
+        {
+          "id": "p_anand",
+          "name": "Anand Rao",
+          "role": "Technical Support Engineer",
+          "depth": 1
+        }
+      ],
       "member_ids": [
         "p_anand"
       ]
@@ -495,6 +863,14 @@
       },
       "reach_via": null,
       "reach_via_id": null,
+      "tree": [
+        {
+          "id": "p_omar",
+          "name": "Omar Haddad",
+          "role": "Platform Engineer",
+          "depth": 0
+        }
+      ],
       "member_ids": [
         "p_omar"
       ]
@@ -532,6 +908,14 @@
       },
       "reach_via": null,
       "reach_via_id": null,
+      "tree": [
+        {
+          "id": "p_grace",
+          "name": "Grace Okafor",
+          "role": "People Partner",
+          "depth": 0
+        }
+      ],
       "member_ids": [
         "p_grace"
       ]
@@ -568,6 +952,20 @@
       },
       "reach_via": null,
       "reach_via_id": null,
+      "tree": [
+        {
+          "id": "p_ben",
+          "name": "Ben Carter",
+          "role": "VP of Sales",
+          "depth": 0
+        },
+        {
+          "id": "p_julia",
+          "name": "Julia Santos",
+          "role": "Sales Development Lead",
+          "depth": 1
+        }
+      ],
       "member_ids": [
         "p_julia"
       ]
@@ -604,6 +1002,14 @@
       },
       "reach_via": null,
       "reach_via_id": null,
+      "tree": [
+        {
+          "id": "p_hannah",
+          "name": "Hannah Brooks",
+          "role": "Customer Success Manager",
+          "depth": 0
+        }
+      ],
       "member_ids": [
         "p_hannah"
       ]
@@ -638,6 +1044,14 @@
       },
       "reach_via": "Omar Haddad",
       "reach_via_id": "p_omar",
+      "tree": [
+        {
+          "id": "p_nina",
+          "name": "Nina Petrova",
+          "role": "Security Lead",
+          "depth": 0
+        }
+      ],
       "member_ids": []
     },
     {
@@ -670,6 +1084,14 @@
       },
       "reach_via": "Priya Menon",
       "reach_via_id": "p_priya",
+      "tree": [
+        {
+          "id": "p_rachel",
+          "name": "Rachel Stein",
+          "role": "Privacy Counsel",
+          "depth": 0
+        }
+      ],
       "member_ids": []
     },
     {
@@ -701,6 +1123,14 @@
       },
       "reach_via": "Dana Whitfield",
       "reach_via_id": "p_dana",
+      "tree": [
+        {
+          "id": "p_elena",
+          "name": "Elena Vasquez",
+          "role": "Chief Executive Officer",
+          "depth": 0
+        }
+      ],
       "member_ids": []
     },
     {
@@ -732,6 +1162,20 @@
       },
       "reach_via": "Hannah Brooks",
       "reach_via_id": "p_hannah",
+      "tree": [
+        {
+          "id": "p_thomas",
+          "name": "Thomas Blake",
+          "role": "Chief Revenue Officer",
+          "depth": 0
+        },
+        {
+          "id": "p_carlos",
+          "name": "Carlos Mendes",
+          "role": "Head of Growth",
+          "depth": 1
+        }
+      ],
       "member_ids": [
         "p_carlos"
       ]
@@ -765,6 +1209,14 @@
       },
       "reach_via": "Hannah Brooks",
       "reach_via_id": "p_hannah",
+      "tree": [
+        {
+          "id": "p_sophie",
+          "name": "Sophie Tremblay",
+          "role": "Revenue Operations Manager",
+          "depth": 0
+        }
+      ],
       "member_ids": [
         "p_sophie"
       ]

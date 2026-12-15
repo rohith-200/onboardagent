@@ -37,7 +37,7 @@ export function Journey({ items, today, recap, error, onRetry, onToggle }: Props
     <section className="journey-story" aria-label="Selected day’s plan">
       <span className="j-label">GTM Office &nbsp; / &nbsp; Day {String(day).padStart(2,"0")}</span>
       <h1>{day === today ? <>A little less new.<br/>A little more you.</> : stops[day-1] ?? `Day ${day}`}</h1>
-      {recap && <details className="journey-recap"><summary><History size={19}/><span>{recap.message.split(". ")[0]}.</span></summary><p>{recap.message}</p>{recap.recalled.map((fact,i) => <small key={i}>{fact.label} · {fact.value}</small>)}</details>}
+      {recap && <details className="journey-recap"><summary><History size={19}/><span>{recap.message.split(". ")[0].replace(/\.$/, "")}.</span></summary><p>{recap.message}</p>{recap.recalled.map((fact,i) => <small key={i}>{fact.label} · {fact.value}</small>)}</details>}
       <div className="j-section"><h2>Your journey</h2><small>{tasks.length} steps · Day {day}</small></div>
       {error && <p className="error" role="alert">{error} <button className="link" onClick={onRetry}>Retry</button></p>}
       {!items && !error && <p role="status">Loading your plan…</p>}

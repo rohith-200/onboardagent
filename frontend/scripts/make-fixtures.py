@@ -27,8 +27,41 @@ learner = {
 }
 # "My orbit": direct connections as people, plus only the teams the new hire works with ("outside" teams are left out).
 links = [c for c in org["connections"]["sam"] if c["tier"] == 1]
+boss = {c["person_id"]: c["reports_to"] for c in org["org_chart"]}
+people_and_hire = {**people, "sam": {"id": "sam", "name": org["new_hire"]["name"], "role": "Software Developer"}}
+WORD = {  # the one-word role under each face
+    "p_marcus": "Manager", "p_dana": "Director", "p_noah": "Frontend", "p_lena": "Backend", "p_priya": "Analyst",
+    "p_aisha": "Product", "p_mei": "Design", "p_tomas": "Testing", "p_anand": "Access", "p_omar": "Platform",
+    "p_grace": "HR", "p_julia": "Sales", "p_hannah": "Support", "p_carlos": "Growth", "p_sophie": "Revenue",
+}
+
+
+def brief(pid): return {k: people_and_hire[pid][k] for k in ("id", "name", "role")}
+
+
+def chain(pid):
+    """Everyone from the top of the company down to this person."""
+    up = [pid]
+    while boss.get(up[0]):
+        up.insert(0, boss[up[0]])
+    return [brief(p) for p in up]
+
+
+def team_tree(team):
+    """The team's people, each manager followed by their reports, with a depth for indenting."""
+    ids = [p["id"] for p in org["people"] if p["team"] == team]
+    def walk(pid, depth):
+        yield {**brief(pid), "depth": depth}
+        for other in ids:
+            if boss.get(other) == pid:
+                yield from walk(other, depth + 1)
+    return [row for pid in ids if boss.get(pid) not in ids for row in walk(pid, 0)]
+
+
 orbit = {
-    "people": [{"person": people[c["person_id"]], "relationship": c["relationship"], "why": c["why"]} for c in links],
+    "people": [{"person": people[c["person_id"]], "relationship": c["relationship"], "why": c["why"],
+                "word": WORD[c["person_id"]], "chain": chain(c["person_id"]),
+                "reports": [brief(p) for p, b in boss.items() if b == c["person_id"] and p in WORD.keys() | {"sam"}]} for c in links],
     "teams": [
         {
             "name": t["name"].replace(" (external client)", ""), "external": "(external client)" in t["name"],
@@ -36,6 +69,7 @@ orbit = {
             "contact": people[t["contact_id"]],
             "reach_via": people[t["reach_via"]]["name"] if t["reach_via"] else None,
             "reach_via_id": t["reach_via"],
+            "tree": team_tree(t["name"]),
             "member_ids": [c["person_id"] for c in links if people[c["person_id"]]["team"] == t["name"]],
         }
         for t in org["teams"] if t["zone"] == "overlap"

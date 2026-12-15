@@ -9,7 +9,8 @@ import replayJson from "./fixtures/replay.json";
 import welcomeJson from "./fixtures/welcome.json";
 import welcomeBackJson from "./fixtures/welcome-back.json";
 
-export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS !== "false";
+// The real backend is the default. Sample mode must be switched on.
+export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? "http://localhost:8000/api";
 const TIMEOUT_MS = 120_000; // the first answer after a restart can be slow
 
