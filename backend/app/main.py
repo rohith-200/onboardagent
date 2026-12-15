@@ -100,6 +100,28 @@ def real_refs(refs):
     return keep
 
 
+_SAMPLE = DATA.parent / "sample_repo" / "gtm-office"
+def _keep_sources(srcs):
+    keep = []
+    for x in srcs or []:
+        ref = str(x.get("ref", "")).lstrip("/")
+        if x.get("type") == "file" and not ((_SAMPLE / ref).exists() or (_SAMPLE / "src" / ref).exists()):
+            continue
+        keep.append(x)
+    return keep
+
+
+_SAMPLE = DATA.parent / "sample_repo" / "gtm-office"
+def _keep_sources(srcs):
+    keep = []
+    for x in srcs or []:
+        ref = str(x.get("ref", "")).lstrip("/")
+        if x.get("type") == "file" and not ((_SAMPLE / ref).exists() or (_SAMPLE / "src" / ref).exists()):
+            continue
+        keep.append(x)
+    return keep
+
+
 def org_people():
     if not ORG_FILE.exists():
         return {}
@@ -226,10 +248,10 @@ async def ask(b: AskBody):
     directory = [{k: p[k] for k in ("id", "name", "role", "team", "expertise", "owns_tools")} for p in people.values()]
     out = await ask_json(
         "You are OnboardAgent, a mentor for a new developer joining the GTM-Office codebase. Answer using ONLY the "
-        "context. Adapt to the learner memory: skip what they already know; if something confused them before, "
+        "context. Answer THE CURRENT QUESTION only; learner memory may change depth and tone, never the topic. Never invent numbers, thresholds or behaviour that are not in the context. For a broad question, give a short overview of the architecture and main folders. Adapt to the learner memory: skip what they already know; if something confused them before, "
         "explain more simply, starting from the code. Cite sources (file paths, PR numbers, commits, checkpoints, "
         "org docs) that appear in the context. Suggest 0-2 people from the directory ONLY if a person can actually "
-        "help (access to a tool, business or feature questions, a domain expert). Return JSON: "
+        "help with THIS question (tool access, business rules, owner of a feature). For general code questions suggest nobody. Return JSON: "
         '{"answer": str (markdown, max 120 words), "sources": [{"type": "file|pr|commit|checkpoint|doc|org", '
         '"label": str, "ref": str}], "people": [{"id": str, "reason": str}], '
         '"recalled": [{"label": str, "value": str, "when": str}], "topic": str (2-4 words)}',
@@ -245,7 +267,7 @@ async def ask(b: AskBody):
     return {
         "message_id": mid,
         "answer": out.get("answer", ""),
-        "sources": out.get("sources", []),
+        "sources": _keep_sources(out.get("sources", [])),
         "people": [{"person": people[p["id"]], "reason": p.get("reason", "")}
                    for p in out.get("people", []) if p.get("id") in people][:2],
         "recalled": out.get("recalled", []),
@@ -324,3 +346,45 @@ async def replay(learner_id: str, topic: str = "how the outbox was built"):
         out["pr"] = None
     await remember(learner_id, "Watched replay", out.get("title", topic))
     return out
+
+
+# ---------- welcome window + people directory ----------
+@app.get("/api/welcome")
+async def welcome(learner_id: str):
+    d = load_l(learner_id)
+    L = d["learner"]
+    if d.get("welcome"):
+        return d["welcome"]
+    org = json.loads(ORG_FILE.read_text()) if ORG_FILE.exists() else {"project": {}, "people": []}
+    ctx = await search("What is the GTM Office project, its current state, goals, current priorities and what is "
+                       "expected from a new developer?", ["org", "codebase", "history"])
+    proj = await ask_json(
+        "You are OnboardAgent writing a welcome page for a new developer. Use ONLY the context and the project "
+        "record. Return JSON: {\"name\": str, \"about\": str (2-3 sentences), \"expectations\": [str], "
+        "\"current_state\": [str], \"long_term_goals\": [str], \"hot_now\": [str]} (3-5 short bullets each).",
+        f"Project record: {json.dumps(org.get('project', {}))}\nContext (Cognee):\n{_ctx(ctx)}")
+    people = org.get("people", [])
+    team = [p for p in people if p.get("is_on_my_team")]
+    contacts = [{"person": p, "reason": f"{p['role']}: {', '.join(p.get('expertise', [])[:3])}"}
+                for p in people if not p.get("is_on_my_team")][:4]
+    out = {"learner": L, "project": {**org.get("project", {}), **proj}, "team": team, "key_contacts": contacts,
+           "sources": [{"type": "org", "label": "Company directory", "ref": "data/org/org.json"},
+                       {"type": "doc", "label": "GTM-Office README", "ref": "README.md"}]}
+    d = load_l(learner_id)
+    d["welcome"] = out
+    save_l(d)
+    await remember(learner_id, "Saw welcome", f"Read the project welcome; team: {', '.join(p['name'] for p in team)}")
+    return out
+
+
+@app.get("/api/people")
+async def people_for(need: str):
+    people = org_people()
+    ctx = await search(f"Who can help with: {need}? Who owns or grants access to it?", ["org"])
+    directory = [{k: p[k] for k in ("id", "name", "role", "team", "expertise", "owns_tools")} for p in people.values()]
+    out = await ask_json(
+        "Pick the 1-2 people who can best help with the need, using ONLY the directory and context. "
+        "Return JSON: {\"people\": [{\"id\": str, \"reason\": str (one line)}]}",
+        f"Need: {need}\nDirectory: {json.dumps(directory)}\nContext (Cognee):\n{_ctx(ctx, 4000)}")
+    return {"people": [{"person": people[p["id"]], "reason": p.get("reason", "")}
+                       for p in out.get("people", []) if p.get("id") in people][:2]}
