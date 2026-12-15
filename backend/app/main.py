@@ -306,5 +306,7 @@ async def replay(learner_id: str, topic: str = "how the outbox was built"):
         '"pr": {"type": "pr", "label": str, "ref": str} or null, '
         '"steps": [{"n": int, "title": str, "detail": str, "kind": "step|dead_end", "files": [str]}]} (3-6 steps)',
         f"Topic: {topic}\nContext (Cognee):\n{_ctx(ctx)}")
+    if out.get("checkpoint_id", "unknown") != "unknown":
+        out["pr"] = None
     await remember(learner_id, "Watched replay", out.get("title", topic))
     return out
