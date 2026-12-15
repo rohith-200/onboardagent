@@ -1,0 +1,44 @@
+{
+  "learner": {
+    "id": "sam",
+    "name": "Sam Taylor",
+    "role": "Software Developer",
+    "background": "TypeScript developer, new to the Next.js App Router",
+    "start_date": "2026-12-14",
+    "day": 2
+  },
+  "memory": [
+    {
+      "label": "Background",
+      "value": "TypeScript developer, new to the Next.js App Router",
+      "when": "Day 1"
+    },
+    {
+      "label": "Struggled with",
+      "value": "Lead stage transitions",
+      "when": "Day 1"
+    },
+    {
+      "label": "Already asked",
+      "value": "How do lead stages work?",
+      "when": "Day 1"
+    },
+    {
+      "label": "Completed",
+      "value": "Local setup, AGENTS.md",
+      "when": "Day 1"
+    },
+    {
+      "label": "Access requests",
+      "value": "None yet",
+      "when": "Day 1"
+    }
+  ],
+  "graph_path": [
+    "Sam",
+    "asked",
+    "lead stages",
+    "defined in",
+    "lead-state.ts"
+  ]
+}

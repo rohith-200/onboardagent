@@ -1,0 +1,115 @@
+{
+  "items": [
+    {
+      "id": "setup",
+      "day": 1,
+      "title": "Run the app locally",
+      "detail": "Install it and start it with sample data.",
+      "status": "done",
+      "refs": [
+        {
+          "type": "doc",
+          "label": "README.md",
+          "ref": "README.md",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "day": 1,
+      "title": "Read the project rules",
+      "detail": "This Next.js version differs from older guides.",
+      "status": "done",
+      "refs": [
+        {
+          "type": "doc",
+          "label": "AGENTS.md",
+          "ref": "AGENTS.md",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "stages",
+      "day": 2,
+      "title": "Understand lead stages",
+      "detail": "Start from the code, then look at the board.",
+      "status": "in_progress",
+      "refs": [
+        {
+          "type": "file",
+          "label": "src/lib/lead-state.ts",
+          "ref": "src/lib/lead-state.ts",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/src/lib/lead-state.ts"
+        }
+      ]
+    },
+    {
+      "id": "discover",
+      "day": 2,
+      "title": "Understand discovery",
+      "detail": "See how companies are found, sourced and scored.",
+      "status": "todo",
+      "refs": [
+        {
+          "type": "file",
+          "label": "src/lib/discover.ts",
+          "ref": "src/lib/discover.ts",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/src/lib/discover.ts"
+        }
+      ]
+    },
+    {
+      "id": "outbox",
+      "day": 3,
+      "title": "Trace a draft to sending",
+      "detail": "Follow one draft through rep approval.",
+      "status": "todo",
+      "refs": [
+        {
+          "type": "file",
+          "label": "src/app/api/messages/review/route.ts",
+          "ref": "src/app/api/messages/review/route.ts",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/src/app/api/messages/review/route.ts"
+        },
+        {
+          "type": "doc",
+          "label": "docs/frontend-outbox.md",
+          "ref": "docs/frontend-outbox.md",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/docs/frontend-outbox.md"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "day": 4,
+      "title": "Agree your first change",
+      "detail": "Check the rules with Priya and the scope with Aisha.",
+      "status": "todo",
+      "refs": [
+        {
+          "type": "doc",
+          "label": "docs/frontend-pipeline.md",
+          "ref": "docs/frontend-pipeline.md",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/docs/frontend-pipeline.md"
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "day": 5,
+      "title": "Ship a pipeline change",
+      "detail": "Open a small pull request and ask Noah to review it.",
+      "status": "todo",
+      "refs": [
+        {
+          "type": "file",
+          "label": "src/components/workspace/pipeline-workspace.tsx",
+          "ref": "src/components/workspace/pipeline-workspace.tsx",
+          "url": "https://github.com/rohith-200/GTM-Office/blob/main/src/components/workspace/pipeline-workspace.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Hola — Welcome aboard
+Concept v1. Generated with the built-in image generation tool.
+
+Prompt:
+Use case: logo-brand. Create one polished original logo lockup for a professional B2B employee onboarding software named Hola. Exact typography: large wordmark "Hola" with smaller tagline "Welcome aboard" below. A distinctive simple airplane symbol points toward the upper right, with exactly three graceful trailing speed lines, expressing forward momentum and a warm welcome. Be creative: subtly echo the friendly gesture of a waving hand in the three trails, while keeping the plane instantly legible. Logo symbol positioned left of wordmark, balanced horizontal arrangement, generous clear margins. Flat clean vector-like graphic, crisp geometric contours, modern rounded sans serif typography, confident and approachable rather than childish. Deep teal #0F766E plane, dark ink #141A21 wordmark, muted teal tagline, a restrained warm amber accent on one motion trail. Genuine transparent background. No mockup, no shadows, no gradients, no extra text, no additional icons. This is a concept for an onboarding product, not an airline.

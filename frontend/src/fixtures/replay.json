@@ -1,0 +1,37 @@
+{
+  "checkpoint_id": "cp_REPLACE_ME",
+  "title": "How the outbox was built",
+  "pr": {
+    "type": "pr",
+    "label": "PR #7 · add outreach drafts and outbox",
+    "ref": "7",
+    "url": "https://github.com/rohith-200/GTM-Office/pull/7"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "title": "Started from the draft types",
+      "detail": "Defined the draft shape in the shared contract first.",
+      "kind": "step",
+      "files": [
+        "src/contract/types.ts"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Tried sending straight from the draft view",
+      "detail": "Dropped it: it skipped the rep-approval rule.",
+      "kind": "dead_end",
+      "files": []
+    },
+    {
+      "n": 3,
+      "title": "Added the approve step before send",
+      "detail": "Only approved drafts can be sent.",
+      "kind": "step",
+      "files": [
+        "src/lib/lead-state.ts"
+      ]
+    }
+  ]
+}

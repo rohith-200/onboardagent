@@ -1,0 +1,55 @@
+{
+  "message_id": "m_002",
+  "answer": "**No.** Every draft needs a rep's approval before it is sent, however confident the AI is.\n\nNew drafts start as `pending_approval`. An email is only sent when a rep chooses **Approve and send**.",
+  "sources": [
+    {
+      "type": "doc",
+      "label": "README.md",
+      "ref": "README.md",
+      "url": "https://github.com/rohith-200/GTM-Office/blob/main/README.md"
+    },
+    {
+      "type": "pr",
+      "label": "PR #6 · send via Gmail API",
+      "ref": "6",
+      "url": "https://github.com/rohith-200/GTM-Office/pull/6"
+    },
+    {
+      "type": "file",
+      "label": "src/app/api/messages/review/route.ts",
+      "ref": "src/app/api/messages/review/route.ts",
+      "url": "https://github.com/rohith-200/GTM-Office/blob/main/src/app/api/messages/review/route.ts"
+    }
+  ],
+  "people": [
+    {
+      "person": {
+        "id": "p_priya",
+        "name": "Priya Menon",
+        "role": "Business Analyst",
+        "team": "GTM Office",
+        "expertise": [
+          "ICP logic",
+          "Lead scoring rules",
+          "Feature requirements"
+        ],
+        "owns_tools": [
+          "Jira"
+        ],
+        "email": "priya.menon@example.com",
+        "phone": "+1 416 555 0177",
+        "office": "Toronto",
+        "timezone": "America/Toronto",
+        "is_on_my_team": true
+      },
+      "reason": "Explains the approval rule and why it exists"
+    }
+  ],
+  "recalled": [
+    {
+      "label": "Background",
+      "value": "TypeScript developer, new to the Next.js App Router",
+      "when": "Day 1"
+    }
+  ]
+}
