@@ -1,0 +1,16 @@
+{
+  "message": "Welcome back, Sam. Yesterday you finished setup, but lead stages were confusing, so today I'll start from lead-state.ts rather than the UI. Next up is discovery.",
+  "recalled": [
+    {
+      "label": "Completed",
+      "value": "Local setup, AGENTS.md",
+      "when": "Day 1"
+    },
+    {
+      "label": "Struggled with",
+      "value": "Lead stage transitions",
+      "when": "Day 1"
+    }
+  ],
+  "next_step": "Understand discovery: src/lib/discover.ts"
+}

@@ -1,0 +1,48 @@
+{
+  "message_id": "m_001",
+  "answer": "You'll need an Azure account to run the deploy pipeline. Access is granted by Technical Support, not your team. Ask for **Contributor** on the `gtm-dev` subscription.",
+  "sources": [
+    {
+      "type": "org",
+      "label": "Tool owners: Azure",
+      "ref": "org.json#tools.azure"
+    }
+  ],
+  "people": [
+    {
+      "person": {
+        "id": "p_anand",
+        "name": "Anand Rao",
+        "role": "Technical Support Engineer",
+        "team": "IT & Access",
+        "expertise": [
+          "Azure access",
+          "Okta",
+          "VPN",
+          "Laptop setup"
+        ],
+        "owns_tools": [
+          "Azure",
+          "Okta",
+          "VPN",
+          "GitHub org",
+          "Slack"
+        ],
+        "email": "anand.rao@example.com",
+        "phone": "+1 415 555 0142",
+        "office": "San Francisco HQ",
+        "desk": "3F-12",
+        "timezone": "America/Los_Angeles",
+        "is_on_my_team": false
+      },
+      "reason": "Grants Azure subscription access for new engineers"
+    }
+  ],
+  "recalled": [
+    {
+      "label": "Access requests",
+      "value": "None yet",
+      "when": "Day 1"
+    }
+  ]
+}
