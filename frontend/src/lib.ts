@@ -1,7 +1,6 @@
 import type { Person } from "./contract";
 
 export const firstName = (name: string) => name.split(" ")[0];
-export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 
 export function localTime(timezone: string): string | null {

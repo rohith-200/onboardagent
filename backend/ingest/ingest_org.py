@@ -44,8 +44,9 @@ def org_docs(org):
 
     for t in org["teams"]:
         via = f" Go through {name(t['reach_via'])} first." if t["reach_via"] else ""
+        work = f"Major contributions: {'; '.join(t['contributions'])}. " if t.get("contributions") else ""
         yield (f"Source: org.json, teams. The {t['name']} team is {zones[t['zone']]}. What it does: {t['does']}. "
-               f"Contact it for: {t['when_to_contact']}. Its contact person is {name(t['contact_id'])}.{via}")
+               f"{work}Contact it for: {t['when_to_contact']}. Its contact person is {name(t['contact_id'])}.{via}")
 
 
 async def main(docs):

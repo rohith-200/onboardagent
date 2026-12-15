@@ -25,7 +25,24 @@ learner = {
     "background": "TypeScript developer, new to the Next.js App Router",
     "start_date": "2026-12-14", "day": 2,
 }
+# "My orbit": direct connections as people, plus only the teams the new hire works with ("outside" teams are left out).
+links = [c for c in org["connections"]["sam"] if c["tier"] == 1]
+orbit = {
+    "people": [{"person": people[c["person_id"]], "relationship": c["relationship"], "why": c["why"]} for c in links],
+    "teams": [
+        {
+            "name": t["name"].replace(" (external client)", ""), "external": "(external client)" in t["name"],
+            "does": t["does"], "contributions": t["contributions"], "when_to_contact": t["when_to_contact"],
+            "contact": people[t["contact_id"]],
+            "reach_via": people[t["reach_via"]]["name"] if t["reach_via"] else None,
+            "reach_via_id": t["reach_via"],
+            "member_ids": [c["person_id"] for c in links if people[c["person_id"]]["team"] == t["name"]],
+        }
+        for t in org["teams"] if t["zone"] == "overlap"
+    ],
+}
 fixtures = {
+    "orbit": orbit,
     "learner": {
         "learner": learner,
         "memory": [

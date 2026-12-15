@@ -613,7 +613,12 @@
       "contact_id": "p_dana",
       "reach_via": null,
       "does": "Sets engineering direction and staffing",
-      "when_to_contact": "Career questions or an issue Marcus cannot resolve"
+      "when_to_contact": "Career questions or an issue Marcus cannot resolve",
+      "contributions": [
+        "Set the shared code review and release standards",
+        "Staffed the GTM Office team",
+        "Runs the quarterly engineering planning review"
+      ]
     },
     {
       "name": "Product",
@@ -621,7 +626,12 @@
       "contact_id": "p_ingrid",
       "reach_via": "p_aisha",
       "does": "Sets product strategy and quarterly goals",
-      "when_to_contact": "Understanding why a goal matters"
+      "when_to_contact": "Understanding why a goal matters",
+      "contributions": [
+        "Set the quarterly goals behind the GTM Office roadmap",
+        "Made rep approval a product principle",
+        "Runs the monthly roadmap review"
+      ]
     },
     {
       "name": "IT & Access",
@@ -629,7 +639,12 @@
       "contact_id": "p_anand",
       "reach_via": null,
       "does": "Manages accounts, laptops and access",
-      "when_to_contact": "Missing access, laptop or VPN problems"
+      "when_to_contact": "Missing access, laptop or VPN problems",
+      "contributions": [
+        "Moved company sign-in to Okta",
+        "Set up the gtm-dev Azure subscription",
+        "Prepares laptops and accounts for new hires"
+      ]
     },
     {
       "name": "Platform",
@@ -637,7 +652,12 @@
       "contact_id": "p_omar",
       "reach_via": null,
       "does": "Runs deployments and build pipelines",
-      "when_to_contact": "A build, deployment or environment variable fails"
+      "when_to_contact": "A build, deployment or environment variable fails",
+      "contributions": [
+        "Built the shared deployment pipeline",
+        "Runs the CI checks on every pull request",
+        "Manages environment variables for each app"
+      ]
     },
     {
       "name": "People",
@@ -645,7 +665,12 @@
       "contact_id": "p_grace",
       "reach_via": null,
       "does": "Runs HR and onboarding",
-      "when_to_contact": "Benefits, time off and HR profile questions"
+      "when_to_contact": "Benefits, time off and HR profile questions",
+      "contributions": [
+        "Created the first-week onboarding program",
+        "Runs the new-hire welcome session",
+        "Keeps HR profiles, benefits and time off running"
+      ]
     },
     {
       "name": "Sales",
@@ -653,7 +678,12 @@
       "contact_id": "p_julia",
       "reach_via": null,
       "does": "Uses GTM Office to find and contact leads",
-      "when_to_contact": "Checking how reps really use a feature"
+      "when_to_contact": "Checking how reps really use a feature",
+      "contributions": [
+        "Tested the draft approval flow with working reps",
+        "Reviews and sends outreach from the outbox every day",
+        "Reports which lead scores match real deals"
+      ]
     },
     {
       "name": "Customer Success",
@@ -661,7 +691,12 @@
       "contact_id": "p_hannah",
       "reach_via": null,
       "does": "Manages client relationships",
-      "when_to_contact": "Any question for or from a client"
+      "when_to_contact": "Any question for or from a client",
+      "contributions": [
+        "Set up the two client pilots",
+        "Turns client feedback into requests for the team",
+        "Arranges all client calls"
+      ]
     },
     {
       "name": "Security",
@@ -669,7 +704,12 @@
       "contact_id": "p_nina",
       "reach_via": "p_omar",
       "does": "Protects systems and customer data",
-      "when_to_contact": "A change touches secrets, sign-in or customer data"
+      "when_to_contact": "A change touches secrets, sign-in or customer data",
+      "contributions": [
+        "Wrote the rules for handling secrets",
+        "Reviews sign-in and customer data changes",
+        "Runs the yearly access audit"
+      ]
     },
     {
       "name": "Legal",
@@ -677,7 +717,12 @@
       "contact_id": "p_rachel",
       "reach_via": "p_priya",
       "does": "Advises on privacy and contracts",
-      "when_to_contact": "A change affects outreach consent or contact data"
+      "when_to_contact": "A change affects outreach consent or contact data",
+      "contributions": [
+        "Wrote the outreach consent guidelines",
+        "Reviewed how long contact data is kept",
+        "Checks client contracts"
+      ]
     },
     {
       "name": "Executive",
@@ -685,7 +730,12 @@
       "contact_id": "p_elena",
       "reach_via": "p_dana",
       "does": "Sets company vision",
-      "when_to_contact": "Company direction, at the welcome session or all-hands"
+      "when_to_contact": "Company direction, at the welcome session or all-hands",
+      "contributions": [
+        "Set the company vision GTM Office supports",
+        "Sponsors the yearly company goals",
+        "Hosts the all-hands and welcome session"
+      ]
     },
     {
       "name": "Fernhill Robotics (external client)",
@@ -693,7 +743,12 @@
       "contact_id": "p_carlos",
       "reach_via": "p_hannah",
       "does": "Pilots discovery and outreach",
-      "when_to_contact": "Feedback on discovery or drafts"
+      "when_to_contact": "Feedback on discovery or drafts",
+      "contributions": [
+        "First client to pilot discovery",
+        "Gives regular feedback on draft quality",
+        "Suggested clearer source links on leads"
+      ]
     },
     {
       "name": "Lakeshore Payments (external client)",
@@ -701,7 +756,12 @@
       "contact_id": "p_sophie",
       "reach_via": "p_hannah",
       "does": "Uses the pipeline board and reports",
-      "when_to_contact": "Feedback on pipeline or reporting"
+      "when_to_contact": "Feedback on pipeline or reporting",
+      "contributions": [
+        "Pilots the pipeline board and reports",
+        "Gives regular feedback on report accuracy",
+        "Suggested clearer stage names"
+      ]
     },
     {
       "name": "Finance & Procurement",

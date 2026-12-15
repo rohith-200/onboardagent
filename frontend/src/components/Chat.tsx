@@ -4,11 +4,12 @@ import Markdown from "react-markdown";
 import { api } from "../api";
 import type { AskResponse, MemoryFact, Rating, WelcomeBack } from "../contract";
 import { errorText } from "../lib";
+import { findPerson } from "../orbit";
 import { PersonCard } from "./PersonCard";
 import { Sources } from "./Sources";
 
 interface Turn { key: number; question: string; answer?: AskResponse; error?: string; rating?: Rating; learned?: string; ratingError?: string }
-interface Props { learnerId: string; learnerName: string; welcomeBack: WelcomeBack | null; welcomeError: string | null; onMemoryChange: () => void; onReplay: (topic: string) => void }
+interface Props { learnerId: string; learnerName: string; welcomeBack: WelcomeBack | null; welcomeError: string | null; onMemoryChange: () => void; onReplay: (topic: string) => void; onLocate: (personId: string) => void }
 
 function Recalled({ facts, when }: { facts: MemoryFact[]; when: string }) {
   if (!facts.length) return null;
@@ -22,7 +23,7 @@ function Recalled({ facts, when }: { facts: MemoryFact[]; when: string }) {
 
 const starters = ["I need access to the Azure account", "Can I auto-send drafts when confidence is high?"];
 
-export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemoryChange, onReplay }: Props) {
+export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemoryChange, onReplay, onLocate }: Props) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const busy = turns.some((t) => !t.answer && !t.error);
@@ -94,7 +95,7 @@ export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemo
                 {t.answer.people.length > 0 && (
                   <div className="helpers">
                     <h3>Who can help</h3>
-                    {t.answer.people.map((p) => <PersonCard key={p.person.id} person={p.person} reason={p.reason} from={learnerName} topic={t.question} />)}
+                    {t.answer.people.map((p) => <PersonCard key={p.person.id} person={p.person} reason={p.reason} from={learnerName} topic={t.question} onLocate={findPerson(p.person.id) && (() => onLocate(p.person.id))} />)}
                   </div>
                 )}
               </div>
