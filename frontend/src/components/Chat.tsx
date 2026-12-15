@@ -9,7 +9,7 @@ import { PersonCard } from "./PersonCard";
 import { Sources } from "./Sources";
 
 interface Turn { key: number; question: string; answer?: AskResponse; error?: string; rating?: Rating; learned?: string; ratingError?: string }
-interface Props { learnerId: string; learnerName: string; welcomeBack: WelcomeBack | null; welcomeError: string | null; onMemoryChange: () => void; onReplay: (topic: string) => void; onLocate: (personId: string) => void }
+interface Props { asked: { text: string } | null; learnerId: string; learnerName: string; welcomeBack: WelcomeBack | null; welcomeError: string | null; onMemoryChange: () => void; onReplay: (topic: string) => void; onLocate: (personId: string) => void }
 
 function Recalled({ facts, when }: { facts: MemoryFact[]; when: string }) {
   if (!facts.length) return null;
@@ -21,9 +21,9 @@ function Recalled({ facts, when }: { facts: MemoryFact[]; when: string }) {
   );
 }
 
-const starters = ["I need access to the Azure account", "Can I auto-send drafts when confidence is high?"];
+const starters = ["Which tools do I need?", "I need access to the Azure account", "Can I auto-send drafts when confidence is high?"];
 
-export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemoryChange, onReplay, onLocate }: Props) {
+export function Chat({ asked, learnerId, learnerName, welcomeBack, welcomeError, onMemoryChange, onReplay, onLocate }: Props) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const busy = turns.some((t) => !t.answer && !t.error);
@@ -49,6 +49,13 @@ export function Chat({ learnerId, learnerName, welcomeBack, welcomeError, onMemo
       update(key, { error: errorText(e) });
     }
   }
+
+  // A question sent from another view, such as My tools.
+  useEffect(() => {
+    if (!asked) return;
+    log.current?.scrollIntoView({ block: "center" });
+    void send(asked.text);
+  }, [asked]);
 
   async function rate(turn: Turn, rating: Rating) {
     update(turn.key, { rating, ratingError: undefined });

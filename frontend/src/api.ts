@@ -10,6 +10,9 @@ import welcomeJson from "./fixtures/welcome.json";
 import welcomeBackJson from "./fixtures/welcome-back.json";
 
 // The real backend is the default. Sample mode must be switched on.
+import { findPerson } from "./orbit";
+import { toolGuide } from "./tools";
+
 export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? "http://localhost:8000/api";
 const TIMEOUT_MS = 120_000; // the first answer after a restart can be slow
@@ -72,20 +75,40 @@ const reply = async <T,>(data: unknown, ms = 250): Promise<T> => {
 };
 const today = () => `Day ${memory.learner.day}`;
 
+function toolAnswer(q: string): Omit<AskResponse, "message_id"> | null {
+  const source = (label: string, ref: string) => [{ type: "org" as const, label, ref }];
+  const tool = toolGuide.tools.filter((t) => q.includes(t.name.toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0]; // "GitHub org" before "Git"
+  if (tool) {
+    const owner = findPerson(tool.owner.id)?.person;
+    const key = tool.key ? `\n\n**Key:** ${tool.key.where}` : "";
+    return {
+      answer: `**Access:** ${tool.how_to_request}.\n\n${tool.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}${key}\n\n**Check:** ${tool.check}.`,
+      sources: source(tool.guide, "org.json#tools"), recalled: [],
+      people: owner ? [{ person: owner, reason: `Helps with ${tool.name}` }] : [],
+    };
+  }
+  if (/\bkeys?\b/.test(q)) return { answer: toolGuide.key_rules.map((r) => `- ${r}`).join("\n"), sources: source("Key rules", "org.json#tool_guide"), people: [], recalled: [] };
+  if (/\b(tools?|install)\b/.test(q)) {
+    const list = [...new Set(toolGuide.tools.map((t) => t.category))].map((c) => `- **${c}:** ${toolGuide.tools.filter((t) => t.category === c).map((t) => t.name).join(", ")}`);
+    return { answer: `${list.join("\n")}\n\n${toolGuide.start}`, sources: source("Tool checklist", "org.json#tools"), people: [], recalled: [] };
+  }
+  return null;
+}
+
 const mock: typeof real = {
   learner: () => reply(memory),
   welcomeBack: () => reply(welcomeBackJson),
   welcome: () => reply(welcomeJson),
   ask: (_learnerId, question) => {
     const q = question.toLowerCase();
-    const known = /azure/.test(q) ? askAzure : /auto|approv|confiden/.test(q) ? askAutoSend : null;
+    const known = /azure/.test(q) && !/set up/.test(q) ? askAzure : /auto|approv|confiden/.test(q) ? askAutoSend : toolAnswer(q);
     memory.memory.push({ label: "Already asked", value: question, when: today() });
     if (known === askAzure) {
       const access = memory.memory.find((f) => f.label === "Access requests");
       if (access) Object.assign(access, { value: "Azure (asked about)", when: today() });
     }
     const answer = known ?? {
-      answer: "I only have sample answers right now. Try asking about **Azure access** or **auto-sending drafts**.",
+      answer: "I only have sample answers right now. Try asking about **tools**, **Azure access** or **auto-sending drafts**.",
       sources: [], people: [], recalled: [],
     };
     return reply({ ...answer, message_id: `m_${++asked}` }, 900);

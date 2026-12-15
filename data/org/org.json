@@ -220,7 +220,8 @@
       ],
       "owns_tools": [
         "CI runners",
-        "Gmail test inbox"
+        "Gmail test inbox",
+        "Team vault"
       ],
       "email": "omar.haddad@example.com",
       "phone": "+1 415 555 0156",
@@ -1113,94 +1114,385 @@
   },
   "tools": [
     {
-      "name": "Azure",
-      "owner_id": "p_anand",
-      "how_to_request": "Email Anand with your manager in CC; ask for Contributor on gtm-dev"
-    },
-    {
-      "name": "GitHub org",
-      "owner_id": "p_anand",
-      "how_to_request": "Okta app request"
-    },
-    {
       "name": "Okta",
       "owner_id": "p_anand",
-      "how_to_request": "Set up on day 1; contact Anand if sign-in fails"
-    },
-    {
-      "name": "VPN",
-      "owner_id": "p_anand",
-      "how_to_request": "Okta app request, then install the VPN client"
+      "how_to_request": "Set up on day 1; contact Anand if sign-in fails",
+      "category": "Day 1 basics",
+      "purpose": "One sign-in for company apps",
+      "steps": [
+        "Open the invite in your work email",
+        "Set a password and add your phone for sign-in codes",
+        "Open the Okta home page to see your apps"
+      ],
+      "key": null,
+      "check": "Your Okta home page shows Slack and Workday",
+      "guide": "HOLA-01 · Set up Okta"
     },
     {
       "name": "Slack",
       "owner_id": "p_anand",
-      "how_to_request": "Added automatically on day 1; ask Anand about missing channels"
+      "how_to_request": "Added automatically on day 1; ask Anand about missing channels",
+      "category": "Day 1 basics",
+      "purpose": "Team chat",
+      "steps": [
+        "Install Slack from the company app store",
+        "Sign in through Okta",
+        "Join #gtm-office and #new-hires"
+      ],
+      "key": null,
+      "check": "You can post in #new-hires",
+      "guide": "HOLA-02 · Set up Slack"
     },
     {
-      "name": "Neo4j Aura",
-      "owner_id": "p_lena",
-      "how_to_request": "Ask Lena for a read-only dev user"
-    },
-    {
-      "name": "Nebius Token Factory",
-      "owner_id": "p_lena",
-      "how_to_request": "Ask Lena for a development key"
-    },
-    {
-      "name": "Tavily",
-      "owner_id": "p_lena",
-      "how_to_request": "Ask Lena for a development key"
-    },
-    {
-      "name": "Jira",
-      "owner_id": "p_priya",
-      "how_to_request": "Priya adds you to the GTM board"
-    },
-    {
-      "name": "Figma",
-      "owner_id": "p_mei",
-      "how_to_request": "Ask Mei for viewer access to the GTM Office file"
-    },
-    {
-      "name": "CI runners",
-      "owner_id": "p_omar",
-      "how_to_request": "Access follows GitHub org membership; ask Omar if a job will not start"
-    },
-    {
-      "name": "Gmail test inbox",
-      "owner_id": "p_omar",
-      "how_to_request": "Ask Omar for delegated access to the test inbox"
+      "name": "VPN",
+      "owner_id": "p_anand",
+      "how_to_request": "Okta app request, then install the VPN client",
+      "category": "Day 1 basics",
+      "purpose": "Secure connection to internal systems",
+      "steps": [
+        "Request VPN in Okta",
+        "Install the VPN client from the company app store",
+        "Sign in with Okta and connect"
+      ],
+      "key": null,
+      "check": "The VPN client says Connected",
+      "guide": "HOLA-03 · Set up VPN"
     },
     {
       "name": "Workday",
       "owner_id": "p_grace",
-      "how_to_request": "Sign in through Okta; contact Grace if your profile is wrong"
+      "how_to_request": "Sign in through Okta; contact Grace if your profile is wrong",
+      "category": "Day 1 basics",
+      "purpose": "HR profile, time off and benefits",
+      "steps": [
+        "Open Workday from Okta",
+        "Check your name, manager and office",
+        "Finish the new-hire tasks"
+      ],
+      "key": null,
+      "check": "Marcus Lee is shown as your manager",
+      "guide": "HOLA-04 · Set up Workday"
     },
     {
-      "name": "Hunter.io",
-      "owner_id": "p_julia",
-      "how_to_request": "Ask Julia for a seat, with your manager in CC"
+      "name": "Team vault",
+      "owner_id": "p_omar",
+      "how_to_request": "Okta app request; Omar adds you to the GTM Office Development folder",
+      "category": "Day 1 basics",
+      "purpose": "The only place shared keys are kept",
+      "steps": [
+        "Request Team vault in Okta",
+        "Wait for Omar to add you to the GTM Office folder",
+        "Install the vault app and sign in with Okta"
+      ],
+      "key": null,
+      "check": "You can open the GTM Office Development folder",
+      "guide": "HOLA-05 · Set up Team vault"
     },
     {
-      "name": "Expense portal",
-      "owner_id": "p_hugo",
-      "how_to_request": "Sign in through Okta; Marcus approves expenses"
+      "name": "Git",
+      "owner_id": "p_noah",
+      "how_to_request": "No approval needed; ask Noah if setup fails",
+      "self_serve": true,
+      "category": "Run the app",
+      "purpose": "Downloads the code and tracks changes",
+      "steps": [
+        "Install Git from git-scm.com",
+        "Set your name and work email with git config"
+      ],
+      "key": null,
+      "check": "git --version prints a version",
+      "guide": "HOLA-06 · Set up Git"
     },
     {
-      "name": "Data warehouse",
-      "owner_id": "p_arjun",
-      "how_to_request": "Ask Lena first; Arjun grants read-only access with a stated reason"
+      "name": "GitHub org",
+      "owner_id": "p_anand",
+      "how_to_request": "Okta app request",
+      "category": "Run the app",
+      "purpose": "Where the code and pull requests live",
+      "steps": [
+        "Request GitHub in Okta",
+        "Accept the invite sent to your GitHub account",
+        "Turn on two-factor sign-in"
+      ],
+      "key": null,
+      "check": "You can open the GTM Office repository",
+      "guide": "HOLA-07 · Set up GitHub org"
     },
     {
-      "name": "Desk booking",
-      "owner_id": "p_yuki",
-      "how_to_request": "Sign in through Okta; contact Yuki for badge problems"
+      "name": "Node.js",
+      "owner_id": "p_noah",
+      "how_to_request": "No approval needed; ask Noah if setup fails",
+      "self_serve": true,
+      "category": "Run the app",
+      "purpose": "Runs the GTM Office app",
+      "steps": [
+        "Install Node.js 20 or later from nodejs.org",
+        "Open a new terminal"
+      ],
+      "key": null,
+      "check": "node --version prints v20 or later",
+      "guide": "HOLA-08 · Set up Node.js"
+    },
+    {
+      "name": "VS Code",
+      "owner_id": "p_noah",
+      "how_to_request": "No approval needed; ask Noah if setup fails",
+      "self_serve": true,
+      "category": "Run the app",
+      "purpose": "Code editor the team uses",
+      "steps": [
+        "Install it from code.visualstudio.com",
+        "Add the ESLint and Tailwind CSS extensions"
+      ],
+      "key": null,
+      "check": "The project folder opens without extension warnings",
+      "guide": "HOLA-09 · Set up VS Code"
+    },
+    {
+      "name": "GTM Office app",
+      "owner_id": "p_noah",
+      "how_to_request": "No approval needed; ask Noah if setup fails",
+      "self_serve": true,
+      "category": "Run the app",
+      "purpose": "The product you will work on",
+      "steps": [
+        "Clone the GTM Office repository",
+        "Run npm install",
+        "Create .env.local with the line USE_FIXTURES=true",
+        "Run npm run dev"
+      ],
+      "key": null,
+      "check": "localhost:3000 opens with sample data",
+      "guide": "HOLA-10 · Set up GTM Office app"
+    },
+    {
+      "name": "Jira",
+      "owner_id": "p_priya",
+      "how_to_request": "Priya adds you to the GTM board",
+      "category": "Team tools",
+      "purpose": "Tasks and feature requirements",
+      "steps": [
+        "Ask Priya to add you to the GTM board",
+        "Open Jira from Okta"
+      ],
+      "key": null,
+      "check": "You can see the GTM board",
+      "guide": "HOLA-11 · Set up Jira"
+    },
+    {
+      "name": "Figma",
+      "owner_id": "p_mei",
+      "how_to_request": "Ask Mei for viewer access to the GTM Office file",
+      "category": "Team tools",
+      "purpose": "Screen designs",
+      "steps": [
+        "Ask Mei for viewer access",
+        "Sign in to Figma with your work email"
+      ],
+      "key": null,
+      "check": "The GTM Office file opens",
+      "guide": "HOLA-12 · Set up Figma"
+    },
+    {
+      "name": "CI runners",
+      "owner_id": "p_omar",
+      "how_to_request": "Access follows GitHub org membership; ask Omar if a job will not start",
+      "category": "Team tools",
+      "purpose": "Run checks on every pull request",
+      "steps": [
+        "Get GitHub access first",
+        "Open a pull request; the checks start by themselves"
+      ],
+      "key": null,
+      "check": "Your pull request shows the check results",
+      "guide": "HOLA-13 · Set up CI runners"
     },
     {
       "name": "Client feedback board",
       "owner_id": "p_hannah",
-      "how_to_request": "Ask Hannah for viewer access"
+      "how_to_request": "Ask Hannah for viewer access",
+      "category": "Team tools",
+      "purpose": "Requests and comments from clients",
+      "steps": [
+        "Ask Hannah for viewer access",
+        "Open the board from Okta"
+      ],
+      "key": null,
+      "check": "You can read the latest client comments",
+      "guide": "HOLA-14 · Set up Client feedback board"
+    },
+    {
+      "name": "Desk booking",
+      "owner_id": "p_yuki",
+      "how_to_request": "Sign in through Okta; contact Yuki for badge problems",
+      "category": "Team tools",
+      "purpose": "Reserve a desk in an office",
+      "steps": [
+        "Open Desk booking from Okta",
+        "Choose an office, day and desk"
+      ],
+      "key": null,
+      "check": "You get a booking email",
+      "guide": "HOLA-15 · Set up Desk booking"
+    },
+    {
+      "name": "Expense portal",
+      "owner_id": "p_hugo",
+      "how_to_request": "Sign in through Okta; Marcus approves expenses",
+      "category": "Team tools",
+      "purpose": "Claim back work costs",
+      "steps": [
+        "Open Expense portal from Okta",
+        "Add your bank details"
+      ],
+      "key": null,
+      "check": "You can start a new claim",
+      "guide": "HOLA-16 · Set up Expense portal"
+    },
+    {
+      "name": "Neo4j Aura",
+      "owner_id": "p_lena",
+      "how_to_request": "Ask Lena for a read-only dev user",
+      "category": "Only when needed",
+      "purpose": "Database behind leads and warm paths",
+      "steps": [
+        "Ask Lena for a read-only development user",
+        "Copy the three values from the vault into .env.local",
+        "Run npm run test-keys"
+      ],
+      "key": {
+        "names": [
+          "NEO4J_URI",
+          "NEO4J_USER",
+          "NEO4J_PASSWORD"
+        ],
+        "where": "Team vault > GTM Office > Development > Neo4j"
+      },
+      "check": "The Neo4j line says OK",
+      "guide": "HOLA-17 · Set up Neo4j Aura"
+    },
+    {
+      "name": "Nebius Token Factory",
+      "owner_id": "p_lena",
+      "how_to_request": "Ask Lena for a development key",
+      "category": "Only when needed",
+      "purpose": "AI model that writes ICPs and drafts",
+      "steps": [
+        "Ask Lena for a development key",
+        "Copy it from the vault into .env.local",
+        "Run npm run test-keys"
+      ],
+      "key": {
+        "names": [
+          "NEBIUS_API_KEY"
+        ],
+        "where": "Team vault > GTM Office > Development > Nebius"
+      },
+      "check": "The Nebius line says OK",
+      "guide": "HOLA-18 · Set up Nebius Token Factory"
+    },
+    {
+      "name": "Tavily",
+      "owner_id": "p_lena",
+      "how_to_request": "Ask Lena for a development key",
+      "category": "Only when needed",
+      "purpose": "Web search for company signals",
+      "steps": [
+        "Ask Lena for a development key",
+        "Copy it from the vault into .env.local",
+        "Run npm run test-keys"
+      ],
+      "key": {
+        "names": [
+          "TAVILY_API_KEY"
+        ],
+        "where": "Team vault > GTM Office > Development > Tavily"
+      },
+      "check": "The Tavily line says OK",
+      "guide": "HOLA-19 · Set up Tavily"
+    },
+    {
+      "name": "Hunter.io",
+      "owner_id": "p_julia",
+      "how_to_request": "Ask Julia for a seat, with your manager in CC",
+      "category": "Only when needed",
+      "purpose": "Finds and checks business emails",
+      "steps": [
+        "Ask Julia for a seat, with Marcus in CC",
+        "Copy the key from the vault into .env.local",
+        "Run npm run test-keys"
+      ],
+      "key": {
+        "names": [
+          "HUNTER_API_KEY"
+        ],
+        "where": "Team vault > GTM Office > Development > Hunter"
+      },
+      "check": "The Hunter line says OK",
+      "guide": "HOLA-20 · Set up Hunter.io"
+    },
+    {
+      "name": "Gmail test inbox",
+      "owner_id": "p_omar",
+      "how_to_request": "Ask Omar for delegated access to the test inbox",
+      "category": "Only when needed",
+      "purpose": "Receives every test email safely",
+      "steps": [
+        "Ask Omar for access to the test inbox",
+        "Copy the Gmail values from the vault into .env.local",
+        "Leave SEND_TO_REAL unset so no real person is emailed"
+      ],
+      "key": {
+        "names": [
+          "GMAIL_CLIENT_ID",
+          "GMAIL_CLIENT_SECRET",
+          "GMAIL_REFRESH_TOKEN",
+          "TEST_INBOX"
+        ],
+        "where": "Team vault > GTM Office > Development > Gmail"
+      },
+      "check": "A test email arrives in the test inbox",
+      "guide": "HOLA-21 · Set up Gmail test inbox"
+    },
+    {
+      "name": "Azure",
+      "owner_id": "p_anand",
+      "how_to_request": "Email Anand with your manager in CC; ask for Contributor on gtm-dev",
+      "category": "Only when needed",
+      "purpose": "Hosts the deploy pipeline",
+      "steps": [
+        "Email Anand with Marcus in CC",
+        "Ask for Contributor on gtm-dev",
+        "Sign in to the Azure portal through Okta"
+      ],
+      "key": null,
+      "check": "You can see the gtm-dev subscription",
+      "guide": "HOLA-22 · Set up Azure"
+    },
+    {
+      "name": "Data warehouse",
+      "owner_id": "p_arjun",
+      "how_to_request": "Ask Lena first; Arjun grants read-only access with a stated reason",
+      "category": "Only when needed",
+      "purpose": "Company data outside GTM Office",
+      "steps": [
+        "Ask Lena if you really need it",
+        "Send Arjun the reason and the tables you need",
+        "Open the warehouse from Okta"
+      ],
+      "key": null,
+      "check": "You can read the table you asked for",
+      "guide": "HOLA-23 · Set up Data warehouse"
     }
-  ]
+  ],
+  "tool_guide": {
+    "space": "Engineering Handbook (fictional Confluence space)",
+    "start": "You need no keys in your first days. The GTM Office app runs on sample data until you work on a live integration.",
+    "key_rules": [
+      "Keys live only in the Team vault, never in this guide, chat, email or Git",
+      "Copy a key straight from the vault into .env.local, which Git ignores",
+      "Ask the tool's owner for access; never borrow a teammate's key",
+      "If a key leaks, tell Nina Petrova in Security straight away"
+    ]
+  }
 }

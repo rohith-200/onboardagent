@@ -33,7 +33,7 @@ def org_docs(org):
         if boss.get(p["id"]):
             out.append(f"{p['name']} reports to {name(boss[p['id']])}.")
         for t in org["tools"]:
-            if t["owner_id"] == p["id"]:
+            if t["owner_id"] == p["id"] and not t.get("self_serve"):
                 out.append(f"{p['name']} owns {t['name']} and gives access to it. How to request {t['name']}: {t['how_to_request']}.")
         if c := links.get(p["id"]):
             tier = "first-tier (direct)" if c["tier"] == 1 else "second-tier (indirect)"
@@ -47,6 +47,21 @@ def org_docs(org):
         work = f"Major contributions: {'; '.join(t['contributions'])}. " if t.get("contributions") else ""
         yield (f"Source: org.json, teams. The {t['name']} team is {zones[t['zone']]}. What it does: {t['does']}. "
                f"{work}Contact it for: {t['when_to_contact']}. Its contact person is {name(t['contact_id'])}.{via}")
+
+    guide = org["tool_guide"]
+    groups = {}
+    for t in org["tools"]:
+        groups.setdefault(t["category"], []).append(t["name"])
+    yield "\n".join([f"Source: org.json, tool checklist from the {guide['space']}. Tools {hire['name']} needs as a new developer, in order.",
+                     *(f"{group}: {', '.join(names)}." for group, names in groups.items()), guide["start"]])
+    yield f"Source: org.json, key rules from the {guide['space']}. Where to find API keys and how to handle them: " + ". ".join(guide["key_rules"]) + "."
+    for t in org["tools"]:
+        key = (f"Key needed: {', '.join(t['key']['names'])}. Where to find it: {t['key']['where']}. The key itself is never written here."
+               if t["key"] else "No key needed.")
+        yield "\n".join([f"Source: org.json, tool guide {t['guide']}. {t['name']}: {t['purpose']}. Needed: {t['category']}.",
+                         f"How to get access to {t['name']}: {t['how_to_request']}. Ask {name(t['owner_id'])} for help.",
+                         f"How to install or set up {t['name']}: " + "; ".join(f"{n}. {step}" for n, step in enumerate(t["steps"], 1)) + ".",
+                         key, f"How to check {t['name']} works: {t['check']}."])
 
 
 async def main(docs):

@@ -463,7 +463,8 @@
         ],
         "owns_tools": [
           "CI runners",
-          "Gmail test inbox"
+          "Gmail test inbox",
+          "Team vault"
         ],
         "email": "omar.haddad@example.com",
         "phone": "+1 415 555 0156",
@@ -852,7 +853,8 @@
         ],
         "owns_tools": [
           "CI runners",
-          "Gmail test inbox"
+          "Gmail test inbox",
+          "Team vault"
         ],
         "email": "omar.haddad@example.com",
         "phone": "+1 415 555 0156",

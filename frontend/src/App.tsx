@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Brain,  Orbit as OrbitIcon } from "lucide-react";
+import { Brain, Orbit as OrbitIcon, Wrench } from "lucide-react";
 import { api, NEW_HIRE, USE_MOCKS } from "./api";
 import { Chat } from "./components/Chat";
 import { Face } from "./components/Face";
@@ -8,6 +8,7 @@ import { Orbit } from "./components/Orbit";
 import { OrbitDetail } from "./components/OrbitDetail";
 import { Journey } from "./components/Journey";
 import { ReplayCard, type ReplayState } from "./components/ReplayCard";
+import { Tools } from "./components/Tools";
 import { WelcomeWindow } from "./components/WelcomeWindow";
 import type { LearnerResponse, PlanItem, PlanStatus, Welcome, WelcomeBack } from "./contract";
 import { errorText, firstName } from "./lib";
@@ -26,7 +27,9 @@ export default function App() {
   const [plan, setPlan] = useState<Loaded<PlanItem[]>>(empty);
   const [replay, setReplay] = useState<ReplayState>({ loading: false, data: null, error: null });
   const [showWelcome, setShowWelcome] = useState(() => !welcomeSeen() && location.hash !== "#journey");
-  const [view, setView] = useState<"chat" | "orbit">("chat");
+  const [view, setView] = useState<"chat" | "orbit" | "tools">("chat");
+  const [openTool, setOpenTool] = useState<string | null>(null);
+  const [question, setQuestion] = useState<{ text: string } | null>(null); // a new object each time, so the same question can be asked twice
   const [selected, setSelected] = useState<Selection | null>(null);
 
   // A failed refresh keeps what is already on screen and adds the error.
@@ -54,7 +57,7 @@ export default function App() {
     }
   }, [loadLearner, loadWelcome, loadPlan, loadRecap]);
   useEffect(() => { void loadAll(); }, [loadAll]);
-  useEffect(() => { window.scrollTo(0, 0); }, [view]);
+  useEffect(() => { if (view !== "tools" || !openTool) window.scrollTo(0, 0); }, [view, openTool]);
 
   async function toggle(item: PlanItem, status: PlanStatus) {
     try {
@@ -82,14 +85,15 @@ export default function App() {
     <>
       <header className="top journey-header">
         <span className="hola-logo"><img src="/brand/journey-plane.svg" alt=""/>hola<span>Welcome aboard</span></span>
-        <nav aria-label="Workspace"><button className="btn" aria-pressed={view === "chat"} onClick={() => { setView("chat"); setSelected(null); }}>My journey</button><button className="btn" aria-pressed={view === "orbit"} onClick={() => setView("orbit")}><OrbitIcon size={16}/>My orbit</button></nav>
+        <nav aria-label="Workspace"><button className="btn" aria-pressed={view === "chat"} onClick={() => { setView("chat"); setSelected(null); }}>My journey</button><button className="btn" aria-pressed={view === "orbit"} onClick={() => setView("orbit")}><OrbitIcon size={16}/>My orbit</button><button className="btn" aria-pressed={view === "tools"} onClick={() => { setOpenTool(null); setView("tools"); setSelected(null); }}><Wrench size={16}/>My tools</button></nav>
         <span className="spacer"/>
         <span className="pill"><Brain size={14}/>{USE_MOCKS ? "Sample memory" : "Cognee memory"} · {learner.data?.memory.length ?? 0} facts</span>
         <button className="btn" onClick={() => setShowWelcome(true)}>About the project</button>
         <span className="me"><Face id={learnerId} size={34}/>{firstName(name)}{me && ` · Day ${me.day}`}</span>
       </header>
-      <main className={view === "orbit" ? "journey-layout journey-orbit" : "journey-layout"}>
+      <main className={view !== "chat" ? "journey-layout journey-orbit" : "journey-layout"}>
         {view === "chat" && <Journey today={me?.day ?? 1} items={plan.data} recap={recap.data} error={plan.error} onRetry={retry} onToggle={toggle}/>}
+        {view === "tools" && <Tools openTool={openTool} onAsk={(text) => setQuestion({ text })} onOwner={(id) => { setSelected({ kind: "person", id }); setView("orbit"); }}/>}
           {view === "orbit" && (
             <section className="panel orbit-panel" aria-labelledby="orbit-title">
               <div className="orbit-head">
@@ -102,10 +106,10 @@ export default function App() {
             </section>
           )}
         <aside className="journey-aside">
-          {selected && <OrbitDetail selected={selected} from={name} onSelect={setSelected} onClose={() => setSelected(null)} />}
-          <div hidden={view !== "chat"}>
+          {selected && <OrbitDetail selected={selected} from={name} onSelect={setSelected} onClose={() => setSelected(null)} onTool={(name) => { setOpenTool(name); setSelected(null); setView("tools"); }} />}
+          <div hidden={view === "orbit"}>
             <span className="j-label">Personal mentor</span><h2>Your co-pilot</h2>
-            <Chat learnerId={learnerId} learnerName={name} welcomeBack={recap.data} welcomeError={recap.error} onMemoryChange={() => void loadLearner()} onReplay={t => void loadReplay(t)}
+            <Chat asked={question} learnerId={learnerId} learnerName={name} welcomeBack={recap.data} welcomeError={recap.error} onMemoryChange={() => void loadLearner()} onReplay={t => void loadReplay(t)}
               onLocate={id => { setSelected({ kind: "person", id }); setView("orbit"); }}/>
           </div>
           <MemoryPanel data={learner.data} error={learner.error} onRetry={() => void loadAll()} />

@@ -112,3 +112,16 @@ main.journey-orbit { grid-template-columns:minmax(0,1fr) clamp(285px,26vw,390px)
   .journey-aside {border-left:0;border-radius:28px 28px 0 0;}
   .journey-story {padding:24px 18px;}
 }
+.tools { min-width:0; padding:clamp(18px,2.4vw,36px); }
+.tools > h2 { margin-bottom:12px; font:500 clamp(30px,3vw,46px)/1 var(--head); letter-spacing:-.045em; }
+.tools > p { max-width:62ch; }
+.tools h3 { margin:28px 0 10px; font-size:18px; }
+.tools summary { display:flex; align-items:center; gap:10px; min-height:56px; padding:10px 16px; cursor:pointer; }
+.tools summary .pill { flex:none; margin-left:auto; }
+.key-rules { margin-top:16px; max-width:720px; border-radius:22px; background:var(--citron); } .key-rules summary { font-weight:600; } .key-rules ul { padding:0 18px 18px; }
+.tool-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:10px; align-items:start; }
+.tool { border:1px solid var(--line); border-radius:16px; background:#fff; } .tool[open] { border-color:var(--ink); }
+.tool summary > span:first-child { display:grid; min-width:0; }
+.tool > :not(summary) { margin-inline:16px; } .tool > h4 { margin-top:12px; } .tool > ol { padding-left:20px; list-style:decimal; } .tool > p:last-child { margin-bottom:16px; }
+.tool code { display:inline-block; margin:4px 6px 0 0; } .tool .row { margin-block:14px 10px; } .tool .mini { width:auto; } .tool .btn { gap:7px; align-self:center; }
+@media(max-width:680px){ .journey-header nav { order:9; width:100%; justify-content:space-between; } .journey-header nav .btn { padding:8px 11px; } }
