@@ -57,7 +57,7 @@ export default function App() {
     }
   }, [loadLearner, loadWelcome, loadPlan, loadRecap]);
   useEffect(() => { void loadAll(); }, [loadAll]);
-  useEffect(() => { if (view !== "tools" || !openTool) window.scrollTo(0, 0); }, [view, openTool]);
+  useEffect(() => { window.scrollTo(0, 0); }, [view, openTool]);
 
   async function toggle(item: PlanItem, status: PlanStatus) {
     try {
@@ -93,7 +93,7 @@ export default function App() {
       </header>
       <main className={view !== "chat" ? "journey-layout journey-orbit" : "journey-layout"}>
         {view === "chat" && <Journey today={me?.day ?? 1} items={plan.data} recap={recap.data} error={plan.error} onRetry={retry} onToggle={toggle}/>}
-        {view === "tools" && <Tools openTool={openTool} onAsk={(text) => setQuestion({ text })} onOwner={(id) => { setSelected({ kind: "person", id }); setView("orbit"); }}/>}
+        {view === "tools" && <Tools openTool={openTool} onOpen={setOpenTool} onAsk={(text) => setQuestion({ text })} onOwner={(id) => { setSelected({ kind: "person", id }); setView("orbit"); }}/>}
           {view === "orbit" && (
             <section className="panel orbit-panel" aria-labelledby="orbit-title">
               <div className="orbit-head">
@@ -110,6 +110,7 @@ export default function App() {
           <div hidden={view === "orbit"}>
             <span className="j-label">Personal mentor</span><h2>Your co-pilot</h2>
             <Chat asked={question} learnerId={learnerId} learnerName={name} welcomeBack={recap.data} welcomeError={recap.error} onMemoryChange={() => void loadLearner()} onReplay={t => void loadReplay(t)}
+              onGuide={(name) => { setOpenTool(name); setSelected(null); setView("tools"); }}
               onLocate={id => { setSelected({ kind: "person", id }); setView("orbit"); }}/>
           </div>
           <MemoryPanel data={learner.data} error={learner.error} onRetry={() => void loadAll()} />

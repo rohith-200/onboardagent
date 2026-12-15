@@ -59,10 +59,12 @@ def org_docs(org):
         key = (f"Key needed: {', '.join(t['key']['names'])}. Where to find it: {t['key']['where']}. The key itself is never written here."
                if t["key"] else "No key needed.")
         yield "\n".join([f"Source: org.json, tool guide {t['guide']}. {t['name']}: {t['purpose']}. Needed: {t['category']}.",
+                         *([f"Set up first: {', '.join(t['needs'])}."] if t["needs"] else []),
                          f"How to get access to {t['name']}: {t['how_to_request']}. Ask {name(t['owner_id'])} for help.",
                          f"How to install or set up {t['name']}: " + "; ".join(f"{n}. {step}" for n, step in enumerate(t["steps"], 1)) + ".",
-                         *([f"Terminal commands for {t['name']}: " + ", then ".join(f"`{c}`" for c in t["commands"]) + f". {guide['commands_note']}"] if t["commands"] else []),
-                         key, f"How to check {t['name']} works: {t['check']}."])
+                         *([f"Terminal commands for {t['name']}: " + ", then ".join(f"`{c['run']}`" for c in t["commands"]) + f". {guide['commands_note']}"] if t["commands"] else []),
+                         key, f"How to check {t['name']} works: {t['check']}.",
+                         *(f"If {t['name']} has this problem: {f['problem']}. Fix: {f['fix']}." for f in t["fixes"])])
 
 
 async def main(docs):

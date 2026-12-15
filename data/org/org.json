@@ -1120,14 +1120,29 @@
       "category": "Day 1 basics",
       "purpose": "One sign-in for company apps",
       "steps": [
-        "Open the invite in your work email",
-        "Set a password and add your phone for sign-in codes",
-        "Open the Okta home page to see your apps"
+        "Open the Okta invite in your work email and choose Activate account",
+        "Create a password you don't use anywhere else",
+        "Choose Okta Verify, then scan the code with your phone",
+        "Sign in and open the home page to see your apps"
       ],
       "key": null,
       "check": "Your Okta home page shows Slack and Workday",
       "guide": "HOLA-01 · Set up Okta",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Your work email",
+        "Your phone"
+      ],
+      "fixes": [
+        {
+          "problem": "The invite has expired",
+          "fix": "Ask Anand to send a new one"
+        },
+        {
+          "problem": "You changed phones",
+          "fix": "Ask Anand to reset your sign-in method"
+        }
+      ]
     },
     {
       "name": "Slack",
@@ -1136,15 +1151,37 @@
       "category": "Day 1 basics",
       "purpose": "Team chat",
       "steps": [
-        "Install Slack from the company app store",
-        "Sign in through Okta",
-        "Join #gtm-office and #new-hires"
+        "Open Slack and choose Sign in to a workspace",
+        "Choose to sign in with Okta and approve it on your phone",
+        "Select the plus next to Channels, then browse channels",
+        "Join #gtm-office and #new-hires",
+        "Add your photo, role and time zone to your profile"
       ],
       "key": null,
       "check": "You can post in #new-hires",
       "guide": "HOLA-02 · Set up Slack",
       "commands": [
-        "brew install --cask slack"
+        {
+          "run": "brew install --cask slack",
+          "does": "Installs the Slack app"
+        },
+        {
+          "run": "open -a Slack",
+          "does": "Opens Slack"
+        }
+      ],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "You can't see #gtm-office",
+          "fix": "Ask Anand to add you"
+        },
+        {
+          "problem": "Homebrew says the app already exists",
+          "fix": "Slack is already installed, so open it"
+        }
       ]
     },
     {
@@ -1154,14 +1191,28 @@
       "category": "Day 1 basics",
       "purpose": "Secure connection to internal systems",
       "steps": [
-        "Request VPN in Okta",
-        "Install the VPN client from the company app store",
-        "Sign in with Okta and connect"
+        "On the Okta home page, request the VPN app",
+        "When it's approved, install the VPN client from the company app store",
+        "Open the client and sign in with Okta",
+        "Choose Connect and approve it on your phone"
       ],
       "key": null,
       "check": "The VPN client says Connected",
       "guide": "HOLA-03 · Set up VPN",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "It connects, then drops",
+          "fix": "Turn off any other VPN and try again"
+        },
+        {
+          "problem": "The request is stuck",
+          "fix": "Message Anand with the date you asked"
+        }
+      ]
     },
     {
       "name": "Workday",
@@ -1170,14 +1221,28 @@
       "category": "Day 1 basics",
       "purpose": "HR profile, time off and benefits",
       "steps": [
-        "Open Workday from Okta",
-        "Check your name, manager and office",
-        "Finish the new-hire tasks"
+        "Open Workday from the Okta home page",
+        "Open your profile and check your name, manager and office",
+        "Open your inbox and finish each new-hire task",
+        "Add an emergency contact"
       ],
       "key": null,
       "check": "Marcus Lee is shown as your manager",
       "guide": "HOLA-04 · Set up Workday",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "Your manager is wrong",
+          "fix": "Ask Grace to correct it"
+        },
+        {
+          "problem": "Workday isn't in Okta",
+          "fix": "Ask Anand to add it"
+        }
+      ]
     },
     {
       "name": "Team vault",
@@ -1186,14 +1251,29 @@
       "category": "Day 1 basics",
       "purpose": "The only place shared keys are kept",
       "steps": [
-        "Request Team vault in Okta",
+        "On the Okta home page, request Team vault",
         "Wait for Omar to add you to the GTM Office folder",
-        "Install the vault app and sign in with Okta"
+        "Open the vault app and sign in with Okta",
+        "Open GTM Office, then Development, to see the shared keys",
+        "Use the copy button on a key; never take a screenshot of it"
       ],
       "key": null,
       "check": "You can open the GTM Office Development folder",
       "guide": "HOLA-05 · Set up Team vault",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "The folder is empty",
+          "fix": "Omar hasn't added you yet, so ask them"
+        },
+        {
+          "problem": "You copied the wrong key",
+          "fix": "Delete it from .env.local and copy the right one"
+        }
+      ]
     },
     {
       "name": "Git",
@@ -1203,17 +1283,47 @@
       "category": "Run the app",
       "purpose": "Downloads the code and tracks changes",
       "steps": [
-        "Install Git from git-scm.com",
-        "Set your name and work email with git config"
+        "Open Terminal from Applications > Utilities",
+        "Run the commands below one at a time",
+        "Use the same email as your GitHub account"
       ],
       "key": null,
       "check": "git --version prints a version",
       "guide": "HOLA-06 · Set up Git",
       "commands": [
-        "brew install git",
-        "git config --global user.name \"Your Name\"",
-        "git config --global user.email \"you@example.com\"",
-        "git --version"
+        {
+          "run": "brew install git",
+          "does": "Installs Git"
+        },
+        {
+          "run": "git config --global user.name \"Your Name\"",
+          "does": "Sets the name on your commits"
+        },
+        {
+          "run": "git config --global user.email \"you@example.com\"",
+          "does": "Sets the email on your commits"
+        },
+        {
+          "run": "git config --global init.defaultBranch main",
+          "does": "Names new main branches main"
+        },
+        {
+          "run": "git --version",
+          "does": "Checks that Git works"
+        }
+      ],
+      "needs": [
+        "Homebrew from brew.sh"
+      ],
+      "fixes": [
+        {
+          "problem": "command not found: brew",
+          "fix": "Install Homebrew from brew.sh first"
+        },
+        {
+          "problem": "Your commits show the wrong name",
+          "fix": "Run the two user commands again"
+        }
       ]
     },
     {
@@ -1223,16 +1333,46 @@
       "category": "Run the app",
       "purpose": "Where the code and pull requests live",
       "steps": [
-        "Request GitHub in Okta",
-        "Accept the invite sent to your GitHub account",
-        "Turn on two-factor sign-in"
+        "Request GitHub on the Okta home page",
+        "Accept the invite in your email",
+        "On GitHub, open Settings > Password and authentication",
+        "Turn on two-factor authentication and save your recovery codes",
+        "Open the GTM Office repository and choose Watch"
       ],
       "key": null,
       "check": "You can open the GTM Office repository",
       "guide": "HOLA-07 · Set up GitHub org",
       "commands": [
-        "brew install gh",
-        "gh auth login"
+        {
+          "run": "brew install gh",
+          "does": "Installs the GitHub command line tool"
+        },
+        {
+          "run": "gh auth login",
+          "does": "Signs you in through the browser"
+        },
+        {
+          "run": "gh auth status",
+          "does": "Shows which account is signed in"
+        },
+        {
+          "run": "gh repo view rohith-200/GTM-Office --web",
+          "does": "Opens the repository in your browser"
+        }
+      ],
+      "needs": [
+        "Okta",
+        "Git"
+      ],
+      "fixes": [
+        {
+          "problem": "The repository says 404",
+          "fix": "You're signed in to the wrong account, or the invite isn't accepted"
+        },
+        {
+          "problem": "Git asks for a password",
+          "fix": "Run gh auth setup-git"
+        }
       ]
     },
     {
@@ -1243,15 +1383,39 @@
       "category": "Run the app",
       "purpose": "Runs the GTM Office app",
       "steps": [
-        "Install Node.js 20 or later from nodejs.org",
-        "Open a new terminal"
+        "If you prefer an installer, download the LTS version from nodejs.org and open it",
+        "Close Terminal and open it again",
+        "Run the check command below"
       ],
       "key": null,
       "check": "node --version prints v20 or later",
       "guide": "HOLA-08 · Set up Node.js",
       "commands": [
-        "brew install node",
-        "node --version"
+        {
+          "run": "brew install node",
+          "does": "Installs Node.js and npm"
+        },
+        {
+          "run": "node --version",
+          "does": "Should print v20 or later"
+        },
+        {
+          "run": "npm --version",
+          "does": "Checks that npm works"
+        }
+      ],
+      "needs": [
+        "Homebrew from brew.sh"
+      ],
+      "fixes": [
+        {
+          "problem": "The version is too old",
+          "fix": "Run brew upgrade node"
+        },
+        {
+          "problem": "command not found: node",
+          "fix": "Open a new Terminal window"
+        }
       ]
     },
     {
@@ -1262,16 +1426,41 @@
       "category": "Run the app",
       "purpose": "Code editor the team uses",
       "steps": [
-        "Install it from code.visualstudio.com",
-        "Add the ESLint and Tailwind CSS extensions"
+        "Open VS Code",
+        "Press Cmd + Shift + X to open Extensions",
+        "Search for ESLint and choose Install",
+        "Search for Tailwind CSS IntelliSense and choose Install",
+        "Choose File > Open Folder and pick GTM-Office"
       ],
       "key": null,
       "check": "The project folder opens without extension warnings",
       "guide": "HOLA-09 · Set up VS Code",
       "commands": [
-        "brew install --cask visual-studio-code",
-        "code --install-extension dbaeumer.vscode-eslint",
-        "code --install-extension bradlc.vscode-tailwindcss"
+        {
+          "run": "brew install --cask visual-studio-code",
+          "does": "Installs VS Code"
+        },
+        {
+          "run": "code --install-extension dbaeumer.vscode-eslint",
+          "does": "Adds code checks"
+        },
+        {
+          "run": "code --install-extension bradlc.vscode-tailwindcss",
+          "does": "Adds style suggestions"
+        },
+        {
+          "run": "code .",
+          "does": "Opens the current folder in VS Code"
+        }
+      ],
+      "needs": [
+        "Homebrew from brew.sh"
+      ],
+      "fixes": [
+        {
+          "problem": "command not found: code",
+          "fix": "In VS Code press Cmd + Shift + P and run Shell Command: Install 'code' command in PATH"
+        }
       ]
     },
     {
@@ -1282,20 +1471,55 @@
       "category": "Run the app",
       "purpose": "The product you will work on",
       "steps": [
-        "Clone the GTM Office repository",
-        "Run npm install",
-        "Create .env.local with the line USE_FIXTURES=true",
-        "Run npm run dev"
+        "Run the commands below in Terminal, one at a time",
+        "Open localhost:3000 in your browser",
+        "Choose Load demo data and open each workspace once",
+        "Press Ctrl + C in Terminal to stop the app"
       ],
       "key": null,
       "check": "localhost:3000 opens with sample data",
       "guide": "HOLA-10 · Set up GTM Office app",
       "commands": [
-        "git clone https://github.com/rohith-200/GTM-Office.git",
-        "cd GTM-Office",
-        "npm install",
-        "echo \"USE_FIXTURES=true\" >> .env.local",
-        "npm run dev"
+        {
+          "run": "git clone https://github.com/rohith-200/GTM-Office.git",
+          "does": "Downloads the code"
+        },
+        {
+          "run": "cd GTM-Office",
+          "does": "Moves into the project folder"
+        },
+        {
+          "run": "npm install",
+          "does": "Installs the packages the app needs"
+        },
+        {
+          "run": "echo \"USE_FIXTURES=true\" >> .env.local",
+          "does": "Turns on sample data, so no keys are needed"
+        },
+        {
+          "run": "npm run dev",
+          "does": "Starts the app"
+        }
+      ],
+      "needs": [
+        "Git",
+        "GitHub org",
+        "Node.js",
+        "VS Code"
+      ],
+      "fixes": [
+        {
+          "problem": "Port 3000 is in use",
+          "fix": "Stop the other app, or open the address shown in Terminal"
+        },
+        {
+          "problem": "npm install fails",
+          "fix": "Check node --version is 20 or later, then ask Noah"
+        },
+        {
+          "problem": "The app asks for keys",
+          "fix": "Check .env.local contains USE_FIXTURES=true, then restart it"
+        }
       ]
     },
     {
@@ -1306,12 +1530,24 @@
       "purpose": "Tasks and feature requirements",
       "steps": [
         "Ask Priya to add you to the GTM board",
-        "Open Jira from Okta"
+        "Open Jira from the Okta home page",
+        "Open the GTM board and star it",
+        "Filter by your name to see your tasks",
+        "Open a task and read its requirements before you start"
       ],
       "key": null,
       "check": "You can see the GTM board",
       "guide": "HOLA-11 · Set up Jira",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "The board is missing",
+          "fix": "Priya hasn't added you yet"
+        }
+      ]
     },
     {
       "name": "Figma",
@@ -1320,14 +1556,32 @@
       "category": "Team tools",
       "purpose": "Screen designs",
       "steps": [
-        "Ask Mei for viewer access",
-        "Sign in to Figma with your work email"
+        "Ask Mei to share the GTM Office file with you",
+        "Open the link in Mei's invite and sign in with your work email",
+        "Select a design to see its sizes and colors",
+        "Press C to leave a comment"
       ],
       "key": null,
       "check": "The GTM Office file opens",
       "guide": "HOLA-12 · Set up Figma",
       "commands": [
-        "brew install --cask figma"
+        {
+          "run": "brew install --cask figma",
+          "does": "Installs the Figma desktop app"
+        },
+        {
+          "run": "open -a Figma",
+          "does": "Opens Figma"
+        }
+      ],
+      "needs": [
+        "Work email"
+      ],
+      "fixes": [
+        {
+          "problem": "You can look but not edit",
+          "fix": "That's expected with viewer access"
+        }
       ]
     },
     {
@@ -1337,16 +1591,45 @@
       "category": "Team tools",
       "purpose": "Run checks on every pull request",
       "steps": [
-        "Get GitHub access first",
-        "Open a pull request; the checks start by themselves"
+        "Open your pull request on GitHub",
+        "Scroll to the checks at the bottom",
+        "Choose Details next to a failed check",
+        "Read the first red error, fix it and push again"
       ],
       "key": null,
       "check": "Your pull request shows the check results",
       "guide": "HOLA-13 · Set up CI runners",
       "commands": [
-        "npm run lint",
-        "npm run typecheck",
-        "npm run build"
+        {
+          "run": "npm run lint",
+          "does": "Checks code style"
+        },
+        {
+          "run": "npm run typecheck",
+          "does": "Checks TypeScript types"
+        },
+        {
+          "run": "npm run build",
+          "does": "Checks that the app builds"
+        },
+        {
+          "run": "gh pr checks",
+          "does": "Shows the check results for your pull request"
+        }
+      ],
+      "needs": [
+        "GitHub org",
+        "GTM Office app"
+      ],
+      "fixes": [
+        {
+          "problem": "Checks never start",
+          "fix": "Ask Omar to look at the runners"
+        },
+        {
+          "problem": "It passes for you but fails there",
+          "fix": "Run npm ci, then run the three checks again"
+        }
       ]
     },
     {
@@ -1357,12 +1640,23 @@
       "purpose": "Requests and comments from clients",
       "steps": [
         "Ask Hannah for viewer access",
-        "Open the board from Okta"
+        "Open the board from the Okta home page",
+        "Filter by Fernhill Robotics or Lakeshore Payments",
+        "Ask Hannah before replying to a client"
       ],
       "key": null,
       "check": "You can read the latest client comments",
       "guide": "HOLA-14 · Set up Client feedback board",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "You can't see a client",
+          "fix": "Ask Hannah to share that client with you"
+        }
+      ]
     },
     {
       "name": "Desk booking",
@@ -1371,13 +1665,24 @@
       "category": "Team tools",
       "purpose": "Reserve a desk in an office",
       "steps": [
-        "Open Desk booking from Okta",
-        "Choose an office, day and desk"
+        "Open Desk booking from the Okta home page",
+        "Choose your office and a day",
+        "Pick a free desk near your team",
+        "Choose Book and check your email"
       ],
       "key": null,
       "check": "You get a booking email",
       "guide": "HOLA-15 · Set up Desk booking",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "Your badge doesn't open the door",
+          "fix": "Contact Yuki"
+        }
+      ]
     },
     {
       "name": "Expense portal",
@@ -1386,13 +1691,29 @@
       "category": "Team tools",
       "purpose": "Claim back work costs",
       "steps": [
-        "Open Expense portal from Okta",
-        "Add your bank details"
+        "Open Expense portal from the Okta home page",
+        "Add your bank details",
+        "Choose New claim and attach the receipt",
+        "Send it to Marcus for approval"
       ],
       "key": null,
       "check": "You can start a new claim",
       "guide": "HOLA-16 · Set up Expense portal",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta",
+        "Workday"
+      ],
+      "fixes": [
+        {
+          "problem": "A claim is rejected",
+          "fix": "Read Marcus's note, fix it and send it again"
+        },
+        {
+          "problem": "The payment is late",
+          "fix": "Contact Hugo"
+        }
+      ]
     },
     {
       "name": "Neo4j Aura",
@@ -1402,8 +1723,12 @@
       "purpose": "Database behind leads and warm paths",
       "steps": [
         "Ask Lena for a read-only development user",
-        "Copy the three values from the vault into .env.local",
-        "Run npm run test-keys"
+        "Open console.neo4j.io and sign in",
+        "Open the development database",
+        "Choose Query to look at the data",
+        "In the vault, open GTM Office > Development > Neo4j and copy the value",
+        "In .env.local, paste it after the matching name and save",
+        "Run the last command below"
       ],
       "key": {
         "names": [
@@ -1416,7 +1741,36 @@
       "check": "The Neo4j line says OK",
       "guide": "HOLA-17 · Set up Neo4j Aura",
       "commands": [
-        "npm run test-keys"
+        {
+          "run": "cd GTM-Office",
+          "does": "Moves into the project folder"
+        },
+        {
+          "run": "open -e .env.local",
+          "does": "Opens your private settings file"
+        },
+        {
+          "run": "npm run test-keys",
+          "does": "Tests each key and prints OK or FAIL"
+        }
+      ],
+      "needs": [
+        "Team vault",
+        "GTM Office app"
+      ],
+      "fixes": [
+        {
+          "problem": "The test says FAIL",
+          "fix": "Check for spaces around the key, then save and test again"
+        },
+        {
+          "problem": "The app still shows sample data",
+          "fix": "Remove USE_FIXTURES=true from .env.local and restart the app"
+        },
+        {
+          "problem": "The key was shared by mistake",
+          "fix": "Tell Nina and Lena straight away"
+        }
       ]
     },
     {
@@ -1427,19 +1781,53 @@
       "purpose": "AI model that writes ICPs and drafts",
       "steps": [
         "Ask Lena for a development key",
-        "Copy it from the vault into .env.local",
-        "Run npm run test-keys"
+        "Open the Nebius Token Factory site and sign in",
+        "Check the model named in NEBIUS_MODEL is available",
+        "Ask Lena about the spending limit before heavy use",
+        "In the vault, open GTM Office > Development > Nebius and copy the value",
+        "In .env.local, paste it after the matching name and save",
+        "Run the last command below"
       ],
       "key": {
         "names": [
-          "NEBIUS_API_KEY"
+          "NEBIUS_API_KEY",
+          "NEBIUS_MODEL"
         ],
         "where": "Team vault > GTM Office > Development > Nebius"
       },
       "check": "The Nebius line says OK",
       "guide": "HOLA-18 · Set up Nebius Token Factory",
       "commands": [
-        "npm run test-keys"
+        {
+          "run": "cd GTM-Office",
+          "does": "Moves into the project folder"
+        },
+        {
+          "run": "open -e .env.local",
+          "does": "Opens your private settings file"
+        },
+        {
+          "run": "npm run test-keys",
+          "does": "Tests each key and prints OK or FAIL"
+        }
+      ],
+      "needs": [
+        "Team vault",
+        "GTM Office app"
+      ],
+      "fixes": [
+        {
+          "problem": "The test says FAIL",
+          "fix": "Check for spaces around the key, then save and test again"
+        },
+        {
+          "problem": "The app still shows sample data",
+          "fix": "Remove USE_FIXTURES=true from .env.local and restart the app"
+        },
+        {
+          "problem": "The key was shared by mistake",
+          "fix": "Tell Nina and Lena straight away"
+        }
       ]
     },
     {
@@ -1450,8 +1838,11 @@
       "purpose": "Web search for company signals",
       "steps": [
         "Ask Lena for a development key",
-        "Copy it from the vault into .env.local",
-        "Run npm run test-keys"
+        "Open the Tavily dashboard and sign in",
+        "Check how many searches are left",
+        "In the vault, open GTM Office > Development > Tavily and copy the value",
+        "In .env.local, paste it after the matching name and save",
+        "Run the last command below"
       ],
       "key": {
         "names": [
@@ -1462,7 +1853,36 @@
       "check": "The Tavily line says OK",
       "guide": "HOLA-19 · Set up Tavily",
       "commands": [
-        "npm run test-keys"
+        {
+          "run": "cd GTM-Office",
+          "does": "Moves into the project folder"
+        },
+        {
+          "run": "open -e .env.local",
+          "does": "Opens your private settings file"
+        },
+        {
+          "run": "npm run test-keys",
+          "does": "Tests each key and prints OK or FAIL"
+        }
+      ],
+      "needs": [
+        "Team vault",
+        "GTM Office app"
+      ],
+      "fixes": [
+        {
+          "problem": "The test says FAIL",
+          "fix": "Check for spaces around the key, then save and test again"
+        },
+        {
+          "problem": "The app still shows sample data",
+          "fix": "Remove USE_FIXTURES=true from .env.local and restart the app"
+        },
+        {
+          "problem": "The key was shared by mistake",
+          "fix": "Tell Nina and Lena straight away"
+        }
       ]
     },
     {
@@ -1473,8 +1893,11 @@
       "purpose": "Finds and checks business emails",
       "steps": [
         "Ask Julia for a seat, with Marcus in CC",
-        "Copy the key from the vault into .env.local",
-        "Run npm run test-keys"
+        "Accept the invite and sign in to Hunter",
+        "Check how many searches are left",
+        "In the vault, open GTM Office > Development > Hunter and copy the value",
+        "In .env.local, paste it after the matching name and save",
+        "Run the last command below"
       ],
       "key": {
         "names": [
@@ -1485,7 +1908,36 @@
       "check": "The Hunter line says OK",
       "guide": "HOLA-20 · Set up Hunter.io",
       "commands": [
-        "npm run test-keys"
+        {
+          "run": "cd GTM-Office",
+          "does": "Moves into the project folder"
+        },
+        {
+          "run": "open -e .env.local",
+          "does": "Opens your private settings file"
+        },
+        {
+          "run": "npm run test-keys",
+          "does": "Tests each key and prints OK or FAIL"
+        }
+      ],
+      "needs": [
+        "Team vault",
+        "GTM Office app"
+      ],
+      "fixes": [
+        {
+          "problem": "The test says FAIL",
+          "fix": "Check for spaces around the key, then save and test again"
+        },
+        {
+          "problem": "The app still shows sample data",
+          "fix": "Remove USE_FIXTURES=true from .env.local and restart the app"
+        },
+        {
+          "problem": "The key was shared by mistake",
+          "fix": "Tell Nina and Julia straight away"
+        }
       ]
     },
     {
@@ -1496,8 +1948,12 @@
       "purpose": "Receives every test email safely",
       "steps": [
         "Ask Omar for access to the test inbox",
-        "Copy the Gmail values from the vault into .env.local",
-        "Leave SEND_TO_REAL unset so no real person is emailed"
+        "Open Gmail and choose your profile photo",
+        "Switch to the test inbox",
+        "Leave SEND_TO_REAL unset so no real person is emailed",
+        "In the vault, open GTM Office > Development > Gmail and copy the value",
+        "In .env.local, paste it after the matching name and save",
+        "Run the last command below"
       ],
       "key": {
         "names": [
@@ -1510,7 +1966,38 @@
       },
       "check": "A test email arrives in the test inbox",
       "guide": "HOLA-21 · Set up Gmail test inbox",
-      "commands": []
+      "commands": [
+        {
+          "run": "cd GTM-Office",
+          "does": "Moves into the project folder"
+        },
+        {
+          "run": "open -e .env.local",
+          "does": "Opens your private settings file"
+        },
+        {
+          "run": "node --env-file=.env.local scripts/test-gmail.mjs",
+          "does": "Sends one test email to the test inbox"
+        }
+      ],
+      "needs": [
+        "Team vault",
+        "GTM Office app"
+      ],
+      "fixes": [
+        {
+          "problem": "The test says FAIL",
+          "fix": "Check for spaces around the key, then save and test again"
+        },
+        {
+          "problem": "The app still shows sample data",
+          "fix": "Remove USE_FIXTURES=true from .env.local and restart the app"
+        },
+        {
+          "problem": "The key was shared by mistake",
+          "fix": "Tell Nina and Omar straight away"
+        }
+      ]
     },
     {
       "name": "Azure",
@@ -1519,16 +2006,44 @@
       "category": "Only when needed",
       "purpose": "Hosts the deploy pipeline",
       "steps": [
-        "Email Anand with Marcus in CC",
-        "Ask for Contributor on gtm-dev",
-        "Sign in to the Azure portal through Okta"
+        "Email Anand with Marcus in CC and ask for Contributor on gtm-dev",
+        "When it's approved, open portal.azure.com and sign in with your work account",
+        "Search for Subscriptions at the top",
+        "Open gtm-dev and check your role under Access control (IAM)"
       ],
       "key": null,
       "check": "You can see the gtm-dev subscription",
       "guide": "HOLA-22 · Set up Azure",
       "commands": [
-        "brew install --cask azure-cli",
-        "az login"
+        {
+          "run": "brew install --cask azure-cli",
+          "does": "Installs the Azure command line tool"
+        },
+        {
+          "run": "az login",
+          "does": "Signs you in through the browser"
+        },
+        {
+          "run": "az account set --subscription gtm-dev",
+          "does": "Chooses the development subscription"
+        },
+        {
+          "run": "az account show --output table",
+          "does": "Shows the subscription you're using"
+        }
+      ],
+      "needs": [
+        "Okta"
+      ],
+      "fixes": [
+        {
+          "problem": "No subscriptions found",
+          "fix": "Your access isn't ready yet, so ask Anand"
+        },
+        {
+          "problem": "You see the wrong company",
+          "fix": "Sign out of the portal and use your work account"
+        }
       ]
     },
     {
@@ -1538,14 +2053,30 @@
       "category": "Only when needed",
       "purpose": "Company data outside GTM Office",
       "steps": [
-        "Ask Lena if you really need it",
-        "Send Arjun the reason and the tables you need",
-        "Open the warehouse from Okta"
+        "Ask Lena whether GTM Office already has the data",
+        "Send Arjun the reason and the table names you need",
+        "Connect to the VPN",
+        "Open the warehouse from the Okta home page",
+        "Open one table and check you can read it"
       ],
       "key": null,
       "check": "You can read the table you asked for",
       "guide": "HOLA-23 · Set up Data warehouse",
-      "commands": []
+      "commands": [],
+      "needs": [
+        "Okta",
+        "VPN"
+      ],
+      "fixes": [
+        {
+          "problem": "Permission denied",
+          "fix": "Ask Arjun to check your table list"
+        },
+        {
+          "problem": "The page won't load",
+          "fix": "Check that the VPN is connected"
+        }
+      ]
     }
   ],
   "tool_guide": {

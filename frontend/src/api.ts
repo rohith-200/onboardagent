@@ -11,7 +11,7 @@ import welcomeBackJson from "./fixtures/welcome-back.json";
 
 // The real backend is the default. Sample mode must be switched on.
 import { findPerson } from "./orbit";
-import { toolGuide } from "./tools";
+import { toolGuide, toolsIn } from "./tools";
 
 export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? "http://localhost:8000/api";
@@ -77,13 +77,12 @@ const today = () => `Day ${memory.learner.day}`;
 
 function toolAnswer(q: string): Omit<AskResponse, "message_id"> | null {
   const source = (label: string, ref: string) => [{ type: "org" as const, label, ref }];
-  const tool = toolGuide.tools.filter((t) => q.includes(t.name.toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0]; // "GitHub org" before "Git"
+  const tool = toolsIn(q)[0];
   if (tool) {
     const owner = findPerson(tool.owner.id)?.person;
-    const key = tool.key ? `\n\n**Key:** ${tool.key.where}` : "";
-    const commands = tool.commands.length ? `\n\n\`\`\`\n${tool.commands.join("\n")}\n\`\`\`` : "";
+    const key = tool.key ? ` Its key is in **${tool.key.where}**.` : " It doesn't need a key.";
     return {
-      answer: `**Access:** ${tool.how_to_request}.\n\n${tool.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}${commands}${key}\n\n**Check:** ${tool.check}.`,
+      answer: `${tool.purpose}. **To get access:** ${tool.how_to_request}.${key}`,
       sources: source(tool.guide, "org.json#tools"), recalled: [],
       people: owner ? [{ person: owner, reason: `Helps with ${tool.name}` }] : [],
     };
