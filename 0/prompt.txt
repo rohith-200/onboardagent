@@ -1,0 +1,8 @@
+<pasted_content id="155b">
+Read backend/app/main.py, backend/ingest/*.py, README.md and `git log --oneline`. Write docs/DECISIONS.md recording the real decisions we made building OnboardAgent today, each with "Tried / Learned / Changed":
+1. LLM provider: tried AIsa (every model returned 402, no credits), switched to Nebius; Qwen3-235B returned 403 so we use Qwen3-30B-A3B-Instruct.
+2. Ingestion: documents starting with "FILE:" were treated by Cognee as file paths (IngestionError 415); changed the label to "Source code from the GTM-Office repo, path ...".
+3. Memory design: one Cognee dataset per learner (learner_<id>) plus 4 knowledge datasets, always searched with explicit dataset names.
+4. /ask drifted to the learner's previous topic and invented details; changed the prompt so memory affects depth and tone only, and dropped file sources that don't exist in the repo.
+Do not print or read .env. Do not change any code. Commit only docs/DECISIONS.md.
+</pasted_content id="155b">
