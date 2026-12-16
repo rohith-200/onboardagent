@@ -22,7 +22,7 @@ KNOWLEDGE = ["codebase", "history", "senior_sessions", "org"]
 _write_lock = asyncio.Lock()
 
 app = FastAPI(title="OnboardAgent")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+app.add_middleware(CORSMiddleware, allow_origin_regex=".*",
                    allow_methods=["*"], allow_headers=["*"])
 
 

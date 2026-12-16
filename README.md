@@ -176,7 +176,8 @@ Each learner has a separate dataset, and every search names the datasets it may 
 Entire records AI coding sessions as **checkpoints**. We use one in two ways:
 
 - **As product data:** it powers **Replay a senior**.
-- **As our decision checkpoint:** `01M9XV1A64C9HFNWN0AED6H8FT`, linked to commit `72abaae`.
+- **As our decision checkpoint:** `01M9Y1SE58T5Z53AC1SW83CTS4` (commit `1ff84a6`): our own build decisions in [`docs/DECISIONS.md`](docs/DECISIONS.md), as Tried / Learned / Changed (AIsa → Nebius, the Cognee ingestion fix, one memory dataset per learner, keeping `/ask` on topic). Run `entire checkpoint explain 01M9Y1SE58T5Z53AC1SW83CTS4`.
+- **As the senior replay example:** `01M9XV1A64C9HFNWN0AED6H8FT` (commit `72abaae`), the snoozed-stage session that Hola replays to new hires.
 
 | The decision | Adding a "snoozed" stage to the lead pipeline |
 |---|---|
