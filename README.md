@@ -277,3 +277,9 @@ This is a hackathon prototype that runs on your own computer.
 
 - **Rohith** ([@rohith-200](https://github.com/rohith-200)): backend, Cognee memory and the GTM Office sample code
 - **Ashay** ([@dizzyvizzy30](https://github.com/dizzyvizzy30)): frontend, company directory, welcome and people routes
+
+## Security (Snyk)
+- `snyk test` on the frontend (pnpm-lock.yaml): 91 dependencies tested, **0 known vulnerabilities**.
+- Snyk Code (source scan) needs to be enabled for our org; the Python dependency scan could not resolve the environment in time. Both are next steps.
+- Secrets stay in `.env` (git-ignored, `.env.example` has no keys); Entire redacts secrets it recognizes before pushing checkpoints.
+- CORS is open only so a teammate's laptop could reach the local demo; restrict it to known origins before any real deployment.
